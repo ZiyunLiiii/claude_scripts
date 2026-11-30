@@ -26,7 +26,7 @@
   removal (CMB polarimetry), and order tracking (vibration analysis).  The same artifact is treated in CT (partial
   scan artifacts, eSMART-RECON, RSTAR4D) and dynamic MRI (UNFOLD, DISPEL) by periodic-schedule filters or
   data-driven components.  Review and .bib in Slides/2026/1105/Claude outputs/sor_literature; see the 11-05 log entry.
-- 4D beam hardening correction (2026-10-19, branch 4dbhc, uncommitted): option 1a (frame copies, theta per frame, metal rays only) cuts near-metal streaks ~12% on Tella ds2 24 frames; the 3D clamp at rays without metal causes haze and a 4% plastic drop; see the 10-17 and 10-19 log entries; 2026-11-30 blueprint of Ziyun's 4D IPMR idea started (Theory for review, `Lilly/4DCT/Blueprints/4d_bhc/`), see the 11-30 log entry
+- 4D beam hardening correction (2026-10-19, branch 4dbhc, uncommitted): option 1a (frame copies, theta per frame, metal rays only) cuts near-metal streaks ~12% on Tella ds2 24 frames; the 3D clamp at rays without metal causes haze and a 4% plastic drop; see the 10-17 and 10-19 log entries; 2026-11-30 blueprint (Theory and Software Architecture for review, `Lilly/4DCT/Blueprints/4d_bhc/`), code on the 3D IPMR interface (MACE4DModel.recon_plastic_metal), and the test: interpolation with a theta per frame matches frame copies (moving frames -11.8%), see the 11-30 log entries
 - Single-view: ON HOLD (Ziyun, 2026-11-30); the literature search stopped in August
 - MAR + multi-slice fusion: pipeline validated end to end on two real Lilly datasets; see `mar_fusion/progress.md`
 - MACE4D port to mbirtorch (Greg's plan, `mbirtorch_plans/plans/features/mace4d/mace4d_migration_plan_v2.md`):
@@ -44,6 +44,20 @@
   see the 09-29 log entries
 
 ## Log
+
+### 2026-11-30 (4D BHC: test result, interpolation with a theta per frame works)
+- Jobs (preemptible, started within minutes although the 3 normal slots were full): smoke 19662472 passed
+  (MACE4DModel.recon_plastic_metal on 6 frames ds4: shape, finite, pass logs, flags restored), blend_theta 19662473
+  (5 min 21 s, correction 15.3 s), metrics 19662474.
+- RESULT: one theta was the cause of the October blend loss.  Streak index within 1-6 voxels of metal, change from
+  control, still / moving frames: blend (one theta) -9.8% / -2.4%; frame copies with theta per frame -12.1% / -11.1%;
+  blend_theta -13.2% / -11.8%.  Within 1-3 voxels: -4.6%, -11.6%, -12.5%.  Plastic 20+ voxels within 0.2% of control;
+  metal mean -8% (as frame copies; no ground truth).  The 24 thetas: plastic coefficient 0.96-1.27, p*m 1.93-3.84, m
+  -0.26-0.05; why per-frame theta helps is not known.  One scan, one pass.
+- Blueprint: Theory Q4 decided (interpolate the plastic), Q6 decided (the test); Q3 now recommends theta per frame,
+  Q2 linear interpolation; Architecture Q2 recommends theta_per_frame default True if Q3 says so.  Open with Ziyun:
+  Q2, Q3, Q5, Q1, Architecture Q1 and Q2, and whether to test Ziyun's idea "3 passes of 3D IPMR, then one MACE4D".
+- Local copies: `Slides/2026/1130/Claude outputs/bhc4d_blend_theta/` (README with the table, metrics/, figures/, logs/).
 
 ### 2026-11-30 (4D BHC: code rewritten to the 3D IPMR interface, Software Architecture page)
 - Ziyun asked to keep the interface of 3D IPMR.  beam_hardening_4d.py (4dbhc, uncommitted) now has

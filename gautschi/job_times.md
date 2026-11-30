@@ -52,6 +52,9 @@ All jobs on ai use H100 GPUs.  "Frames" are frames of 48 views (120 degrees), as
 | Simulation of a SimRack dataset | 2400 views x 5 sub-angles, 99 frames of ground truth | 1 L40S (smallgpu) | 10.7 and 9.7 min | 16850958, 16899305 | 20 min |
 | Simulation of SimRack-2 | same size | 1 GPU | 5.0 min | 16907878 | 10 min |
 | 4D beam hardening correction, one pass | Tella_15cP downsampled 2, 24 frames | 1 GPU | 5 to 8 min | 17061357-61, 17069354-8 | 15 min |
+| 4D BHC, blend with theta per frame, one pass (preemptible QOS) | Tella_15cP downsampled 2, 24 frames | 1 GPU | 5.4 min (correction 15 s) | 19662473 | 15 min |
+| Smoke test of MACE4DModel.recon_plastic_metal | Tella_15cP downsampled 4, 6 frames, 1 iteration per pass | 1 GPU | 1.4 min | 19662472 | 10 min |
+| 4D BHC metrics (bhc4d_metrics.py, 5 arms) | 24 frames, 130 x 130 x 364 | 1 GPU | 0.9 min | 19662474 | 10 min |
 | Static phantom jitter test | MBIR or MACE4D of 60 deg frames | 1 GPU | 3 to 4 min | 16884364-6 | 10 min |
 | MACE4D convergence run, one arm | downsampled 4, 24 frames, 150 iterations | 1 GPU | 62 to 65 min | 16673975, 16674461-3 | 100 min |
 | MACE4D smoke test | 12 frames, downsampled 8, 1 iteration | 1 GPU | 0.9 to 1.6 min | 17081656, 17144247 | 10 min |
@@ -349,3 +352,9 @@ with the 450-view MBIR-BHC (18441114, then 18451611).
 |---|---|---|---|---|---|
 | 18456090 methods_board_300 | board 300 views, 940 x 940 x 748: FDK, MBIR, NMAR+MBIR, IPMR, IPMR without constraints, each with a warm-up | 1 H100 (ai, -n14, normal) | about 27 min (the 450-view job scaled by views) | 50 min | |
 | 18456091 bhc_board_300 | the same scan: FDK, MBIR, 50 MBIR-BHC iterations, budget 485 min | 1 H100 (ai, -n14, normal) | about 5.4 h (about 385 s per iteration) | 8 h 15 | |
+
+## The preemptible QOS (2026-11-30)
+
+With the group's three normal slots full and 8 normal jobs pending, three 1-GPU jobs submitted with `-q preemptible`
+pended with the reason Priority (not AssocGrpGRES) and started within a few minutes.  The cap is now counted as
+`gres/hp_gpu=3`, which preemptible jobs do not use.  A preempted job is requeued and starts over.
