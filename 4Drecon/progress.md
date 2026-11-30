@@ -58,6 +58,11 @@
   Q2 linear interpolation; Architecture Q2 recommends theta_per_frame default True if Q3 says so.  Open with Ziyun:
   Q2, Q3, Q5, Q1, Architecture Q1 and Q2, and whether to test Ziyun's idea "3 passes of 3D IPMR, then one MACE4D".
 - Local copies: `Slides/2026/1130/Claude outputs/bhc4d_blend_theta/` (README with the table, metrics/, figures/, logs/).
+- Correction (Ziyun): passes also help because each pass segments a reconstruction of a corrected sinogram.  The
+  October pass 2 and 3 runs (frame copies, theta per frame; 1-3 voxels 151, 159, 152) still had the clamp at every ray
+  (plastic -4%), so they do not test passes of the current design.  Theory Q5 now recommends running passes 2 and 3 of
+  blend_theta with a control of the same iterations.  Preemptible got GPUs because burst allows one running job per
+  account (yang1581's second burst job waits on MaxJobsPerAccount) and normal jobs count against gres/hp_gpu=3.
 
 ### 2026-11-30 (4D BHC: code rewritten to the 3D IPMR interface, Software Architecture page)
 - Ziyun asked to keep the interface of 3D IPMR.  beam_hardening_4d.py (4dbhc, uncommitted) now has
