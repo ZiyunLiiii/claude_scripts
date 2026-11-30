@@ -45,6 +45,24 @@
 
 ## Log
 
+### 2026-11-30 (4D BHC: code rewritten to the 3D IPMR interface, Software Architecture page)
+- Ziyun asked to keep the interface of 3D IPMR.  beam_hardening_4d.py (4dbhc, uncommitted) now has
+  segment_plastic_metal_4d(recon_4d, num_metal, margins) -> (plastic_mask, metal_masks, plastic_scale, metal_scales)
+  and correct_sino_plastic_metal_4d(mace_model, measured_sino, recon_4d, num_metal, order, alpha, beta, gamma,
+  num_constraint_update_iter, margins, theta_per_frame=False) -> corrected sinogram; always metal rays only; the
+  frame-copy method, the device and metal_rays_only arguments are gone.  mace4d.py gets
+  MACE4DModel.recon_plastic_metal(sino, weights, num_BH_iterations=1, ..., max_iterations=10, init_recon=None,
+  log_dir=None, seed=None, margins, theta_per_frame=False): pass 0 is MACE4D of sino, regularization pinned from
+  sino and the flags restored at the end.
+- Checks (scratch, fake linear projector): segmentation and theta_per_frame=False byte-identical to the October
+  segment_frames and blend (metal rays only); theta_per_frame=True equals the October pieces mixed by hand; the
+  method's control flow checked with recon and the correction stubbed.
+- Blueprint: software-architecture.html (for review; 3D/4D name table, argument table, open Q1 export, Q2 default
+  of theta_per_frame); theory.html code names and the mask size updated (bool masks: (1+K)/4 of the 4D image).
+- Test folder updated: bhc4d_run.py arms blend and blend_theta on the new module, metrics with
+  segment_plastic_metal_4d, smoke_recon_plastic_metal.py (RUN=smoke: 6 frames, ds4, 1 iteration per pass).
+  Gautschi copy updated (md5 match).  Still not submitted.
+
 ### 2026-11-30 (4D BHC: test of interpolation with a theta per frame, set up, not submitted)
 - Ziyun asked why the blueprint's questions were needed, since the idea is the October blend.  Answer: only one
   question is open.  Blend (one theta) lost its gain in moving frames (streaks within 1-6 voxels: still -10%,
