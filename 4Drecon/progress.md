@@ -56,7 +56,10 @@
 - v5 = Ziyun's saved v4 (21:18; jitter plot removed, GIF centered on slide 8) with three media parts replaced:
   image4.gif (volume), image5.gif (scan), image40.gif (sensor angle); pixel-identical, ffprobe reads them; all
   other parts byte-identical; deck 38.1 -> 41.4 MB.  Validated; not yet seen in PowerPoint.
-- Still patch frames: slide 4 has two GIFs (the same risk), slides 5, 7, 12, 13 one each.  Asked Ziyun about slide 4.
+- On Ziyun's word, slide 4's two GIFs (image35.gif, image36.gif) re-encoded the same way: v6 = v5 with those two
+  parts replaced (pixel-identical; 0.51 -> 0.42 MB and 3.79 -> 3.53 MB; deck 41.0 MB).  `swap_full_frame_gifs.py`
+  now takes the step (v5 or v6).  The single GIFs of slides 5, 7, 12 and 13 keep patch frames.  v5 and v6 are
+  not yet seen in PowerPoint.
 
 ### 2026-11-29 (SOR: jitter plot colored by center angle, deck v4 for Charlie)
 - Ziyun rearranged v3 (titles now say "4D PnP" on slides 6 and 7; the voxel plot moved from the model slide onto
