@@ -58,6 +58,13 @@
   (199 frames, SOR p = 6, 11 directions, slices in `Slides/2026/1027/Claude outputs/sor_random_angle/results/real60/`),
   y-z x = 130 above x-y z = 364, gray 0-0.03, one turn per second (6 and 12 fps), full-frame looping GIFs small
   enough for the deck.  Waiting for Ziyun's go-ahead.  The slide does not need the 90 GB on Delta.
+- Built on Ziyun's go-ahead, as slides 3 and 4 of `Slides/2026/Ziyun_26_1203.pptx` (after the TO DO slide): slide 3
+  "Experiment: 120° Frames vs. 60° Frames" (motivation, goal, data, method, two pie wedges); slide 4 "Experimental
+  Results: 120° Frames vs. 60° Frames" with one GIF holding both settings as rows (120 degree frame t pairs with 60
+  degree frame 2t + 1, which has the same center view; 198 GIF frames, one turn per second, 16.4 MB, 64 gray levels).
+  One GIF instead of two keeps the rows in step and avoids the cross-flashing of 11-29.  No conclusion text on slide
+  4; that is Ziyun's.  Deck 23.5 -> 39.4 MB, validate.py passes, LibreOffice render checked; not yet seen in
+  PowerPoint.  Folder `Slides/2026/1203/Claude outputs/frame_width/` (README, scripts, GIF, the deck before the edit).
 
 ### 2026-11-30 (IPMR: Charlie's edits to the response letter proofread; nothing changed)
 - Dropbox was not running on the Mac after the OS update, so the Overleaf folder was still at 11-27.  Claude started
