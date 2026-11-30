@@ -27,13 +27,13 @@
   scan artifacts, eSMART-RECON, RSTAR4D) and dynamic MRI (UNFOLD, DISPEL) by periodic-schedule filters or
   data-driven components.  Review and .bib in Slides/2026/1105/Claude outputs/sor_literature; see the 11-05 log entry.
 - 4D beam hardening correction (2026-10-19, branch 4dbhc, uncommitted): option 1a (frame copies, theta per frame, metal rays only) cuts near-metal streaks ~12% on Tella ds2 24 frames; the 3D clamp at rays without metal causes haze and a 4% plastic drop; see the 10-17 and 10-19 log entries
-- Single-view: literature search in progress
+- Single-view: ON HOLD (Ziyun, 2026-11-30); the literature search stopped in August
 - MAR + multi-slice fusion: pipeline validated end to end on two real Lilly datasets; see `mar_fusion/progress.md`
 - MACE4D port to mbirtorch (Greg's plan, `mbirtorch_plans/plans/features/mace4d/mace4d_migration_plan_v2.md`):
   Stages 0, 2, 3, 4, 5 done and pushed to `mace_4d_dev`; the decided questions of 2026-09-15 are being
   implemented in four increments, of which two are pushed (last commit `364e5d0`, 2026-09-16);
   Group 1 (questions 13 and 17) and Stages 6 to 8 wait for Greg's review
-- 4D viewer (mbirtorch branch `4D_viewer`): design decided 2026-09-29 (`4d_viewer/decisions.md`); step 1
+- 4D viewer: DONE (Ziyun, 2026-11-30).  History: (mbirtorch branch `4D_viewer`): design decided 2026-09-29 (`4d_viewer/decisions.md`); step 1
   implemented the same day as the new module `mbirtorch/viewers/slice_figure4d.py` (`mbirtorch.slice_viewer4d`),
   with the 3D viewer untouched; committed as 0a9ea35 plus the Retina menu fix 9997a8d; step 2's space-time
   planes, dialog fix, and slider layout committed as 677fa51, the tighter slider block as 68130fc, Save movie as 4223797; all pushed to origin/4D_viewer on
@@ -44,6 +44,82 @@
   see the 09-29 log entries
 
 ## Log
+
+### 2026-11-30 (4D catch-up after the IPMR revision: decisions, 4D BHC status, 120 vs 60 degree slide proposed)
+- Ziyun: the 4D viewer is done, and the single-view sub-project is on hold (Status and goal.md updated).
+- 4D BHC status re-read from the 10-19 write-up and sent to Ziyun with the figures.  Correction of my first answer
+  today: the 4D haze is NOT open.  It was solved on 10-19 by metal_rays_only.  Still open: the same clamp in the 3D
+  method (probably the 6% plastic drop of recon_plastic_metal; untested; changing beam_hardening.py needs Ziyun's
+  approval), the -7% metal mean and -3.5% plastic next to the metal with no ground truth, option 1b not rerun with
+  metal rays only, and full resolution with all 65 frames.  Ziyun wants to investigate more.
+- Ziyun wants to show the 60 degree results to Charlie and Greg, maybe as a slide with GIFs of 120 and 60 degree
+  frames.  Proposed: one slide, measured phantom Phantom_30s_Run1, MACE4D-SOR only, 120 degree frames (99 frames,
+  SOR k = 1-3, 5 directions, slices in `Slides/2026/1020/Claude outputs/mace4d_theta/`) beside 60 degree frames
+  (199 frames, SOR p = 6, 11 directions, slices in `Slides/2026/1027/Claude outputs/sor_random_angle/results/real60/`),
+  y-z x = 130 above x-y z = 364, gray 0-0.03, one turn per second (6 and 12 fps), full-frame looping GIFs small
+  enough for the deck.  Waiting for Ziyun's go-ahead.  The slide does not need the 90 GB on Delta.
+
+### 2026-11-30 (IPMR: Charlie's edits to the response letter proofread; nothing changed)
+- Dropbox was not running on the Mac after the OS update, so the Overleaf folder was still at 11-27.  Claude started
+  Dropbox; only revision-v1/response_letter.tex changed (11-30 11:18).  main.tex, supplementary.tex, ref.bib are as on
+  11-27.  A scratch build of the letter is clean (7 pages).
+- Charlie's edits: \markup no longer colors the responses red; new opening paragraph; R1 major 2 (m_k) rewritten with
+  the units and a new last sentence; "robust to different segmentation algorithms" added to R1 major 5 and R3-1;
+  R1 major 6 reworded.
+- Slips in the new text: L76 "We have address" and an unclear "it"; L124 "metal's density in units of cm^-1" (cm^-1
+  is the attenuation coefficient, as in the paper's footnote) and two "so"; L126 a second "However" with no contrast;
+  L128 "found the projecting"; L165 "a new section Section IV-E ... that now gives".  L128's claim that projecting the
+  metal-masked reconstruction improves the metal reconstruction is not in the paper.
+- Still open from before: L113 "The NMAR-MBIR works" and "a section IV-F"; L262 "number of metal"; L255 "Table VII"
+  for the 1.7-9.1 s (they are the Table S2 runs); L136 says nothing about the Fig. 4 ROI change.
+- 11:32 sync: Ziyun fixed "it" -> "this", density -> attenuation, "found that projecting", "We have added", Table S2
+  for the 1.7-9.1 s (checked in timing/results/timing_table.md: 3.5, 1.7, 5.2, 9.1 s are the four Table S2 runs; the
+  Table VII runs saved only a total), and "number of metals".  Left then: L76 "We have address"; L113 "The" removed
+  from the wrong sentence ("MBIR-BHC algorithm was close", "The NMAR-MBIR works") and "a section IV-F"; L165 "section
+  Section IV-E"; L111 and L305 "Figs." split from "3-6" at a line break (no ~).  Letter builds clean, 7 pages; a rough
+  word-list spelling check found nothing.  main.tex and supplementary.tex still as on 11-27.
+- 11:54 sync: Ziyun fixed "addressed", the two articles on L113, "a new Section IV-E", and the double "so" and second
+  "However" in R1 major 2.  The letter builds clean (7 pages) with no error left.  Cosmetic only: L113 "a section
+  IV-F"; L111 and L305 "Figs." still split from "3-6" at a line break on pages 2 and 6.
+- 12:19 sync, after a discussion of how Charlie writes responses (state the result in the letter, concede plainly,
+  short self-contained sentences; R2/R3 responses that only pointed to sections got a result sentence): Ziyun added a
+  summary paragraph to R2-1 (L248) and R3-3 (L310), "Generally, IPMR takes 1.8 to 2.7 times as long as standard MBIR"
+  to R2-2 (L256), and the ~ and -- on L111 and L305.  Builds clean, 7 pages, no Unicode dash left.  Left then: L256
+  sits after the Table S2 sentence, whose ratios are 2.2-3.4 (say "In Table VII"); L310 "comparable results" (to
+  IPMR) and "times as long" (as IPMR) have no reference; L113 "Section IV-F that" -> ", which"; page 6 "Section" split
+  from "IV-F".
+- 12:37 package for the Lilly co-authors, checked from ~/Downloads (Overleaf downloads): IPMR.pdf (clean, 15 pages, no
+  red text or rules; made with `\colorlet{red}{black}` after \usepackage{xcolor}, now commented out in main.tex),
+  IPMR_diff.pdf (red-marked, same text and pages), Response_letter.pdf (7 pages, black, equals a build of the
+  12:35 source), Supplementary_material.pdf (5 pages, equals a build of the 11-27 source, no missing panels).
+  All pointers of the letter and the supplement match the PDFs (Tables I-VII, Figs. 1-13, IV-A to IV-F, S-I to S-IV,
+  Tables S1-S2, Figs. S1-S9).  No ??, TODO or annotations.  Total size 21.6 MB.
+- Both paper PDFs lack the IV-C sentence "All reconstructions for this quantitative evaluation use a 1495 x 1495 x
+  1555 reconstruction grid ... 36.45 um", which the Dropbox main.tex of 12:35 still has.  So Overleaf was ahead of
+  Dropbox at the download; Ziyun to confirm the deletion was meant.  The letter changes since 12:19: ~ ties, and the
+  "Generally ... 1.8 to 2.7" sentence removed; L310 "comparable results" unchanged.
+- Source audit for a possible LaTeX upload (Dropbox state 12:55, grid sentence of IV-C now removed in main.tex;
+  nothing changed).  Internal comments: main.tex L589, L960-962 (script path, Gautschi jobs, "downsampling of 2
+  with every 6th view (300 views)"), L1172-1173 (timing scripts and jobs), L134-139 (commented-out draft equation);
+  supplementary.tex L39-41 and L52-54 (placeholder notes and the unused \todo macro); response_letter.tex L53-60
+  ("HOW TO USE THIS FILE (Ziyun)") and L135 (commented-out plan).  ref.bib and seg_sim_table.tex are clean.  Figure
+  PDFs carry only tool names in their metadata.  Not to upload: 14 unused figure files (round-one board panels in
+  Figures/circuit_board_cad/axial and coronal, params_sensitivity/sensitivity_curves_plastic.pdf,
+  segmentation/seg_paper_nrmse.pdf = the dropped segmentation sweep figure), Review/closest_methods.tex ("for
+  Advisor Review ... generated with Claude's help"), Short-paper-summary.tex, backup/, original-submission-backup/,
+  revision-v1/, and the build leftovers (three .fls files hold the Mac user path).  68 figure files are referenced.
+- DO NOT RAISE AGAIN (Ziyun, 11-30): the Lilly collaborator who did the Volume Graphics analysis of Table V has left
+  Lilly, so nobody can confirm how the ideal plastic volume or the master mask was obtained.  The Table V text and
+  numbers are final.  Never suggest asking Lilly about it.  Ziyun had said this before; it was in no note.  It is
+  also why Table V and Figs. 8 and 9 were not extended to NMAR-MBIR and MBIR-BHC: the analysis cannot be rerun.  Do
+  not flag that as a gap.
+- Proofreading rule (Ziyun, 11-30): report errors only, give the full corrected sentence once, no style rewrites, and
+  do not re-raise an item Ziyun has decided to keep.
+- Ziyun decided not to mention the Fig. 4 ROI change in the letter (the larger ROI covers the streak triangle between
+  the copper rods, 30 voxels from the center, which the old radius-25 ROI missed).  Do not raise again.
+- Also on 11-29: the red rules of Algorithms 1 and 2 on page 4 come from the red paragraph of III-A that spans pages
+  3-4 (the float package draws its rules outside the float's color reset).  A preamble redefinition of \fs@ruled with
+  \normalcolor fixes it in a scratch build; Ziyun chose to leave main.tex as it is.
 
 ### 2026-11-29 (SOR deck: full-frame GIFs against cross-flashing, deck v5)
 - Ziyun saw the two GIFs of "How a 4D CT Scan Works" (deck slide 2) flash each other's frames in PowerPoint.  The

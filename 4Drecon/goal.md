@@ -9,6 +9,7 @@ Open goal (since 2026-10-27): formulate the dejittering as Sensor Orthogonal Rec
 ## Sub-project 2: Single-View 4D
 Reconstruct 4D plume evolution in pork belly tissue from a single fixed-angle acquisition. Steady-state full CBCT scan available as reference/prior.
 Open goal: find suitable method (learning-based or model-based).
+ON HOLD since 2026-11-30 (Ziyun).
 
 ## Sub-project 3: MAR + Multi-Slice Fusion
 Metal artifact reduction for real Lilly NSI scans, seeded from a multi-slice fusion reconstruction (MACE-3 consensus over a tomographic forward model and three DRUNet denoiser agents) instead of mbirjax's standard FDK init. See `mar_fusion/goal.md`.
