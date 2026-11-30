@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-11-29 (SOR deck: full-frame GIFs against cross-flashing, deck v5)
+- Ziyun saw the two GIFs of "How a 4D CT Scan Works" (deck slide 2) flash each other's frames in PowerPoint.  The
+  slide is in order (shape ids 5 and 8, separate GIF parts; identical in the original deck, v3 and v4).  Both GIFs
+  hold one full frame and 71 transparent patch frames (disposal 1).  Likely cause: PowerPoint for Mac draws a patch
+  over the wrong GIF's canvas.  Not confirmed (no PowerPoint here).
+- New `sor_theory_slides/scripts/gif_full_frames.py`: re-encodes a GIF with every frame full and opaque (Pillow
+  always writes patch frames, so it splices single-frame GIFs into one), and checks pixels and durations.
+  `make_angle_gif.py` now uses it.
+- v5 = Ziyun's saved v4 (21:18; jitter plot removed, GIF centered on slide 8) with three media parts replaced:
+  image4.gif (volume), image5.gif (scan), image40.gif (sensor angle); pixel-identical, ffprobe reads them; all
+  other parts byte-identical; deck 38.1 -> 41.4 MB.  Validated; not yet seen in PowerPoint.
+- Still patch frames: slide 4 has two GIFs (the same risk), slides 5, 7, 12, 13 one each.  Asked Ziyun about slide 4.
+
 ### 2026-11-29 (SOR: jitter plot colored by center angle, deck v4 for Charlie)
 - Ziyun rearranged v3 (titles now say "4D PnP" on slides 6 and 7; the voxel plot moved from the model slide onto
   "Jitter Follows the Sensor Angle", deck slide 8, beside the GIF cropped to the circle and the list; new bullets)
