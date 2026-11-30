@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-11-30 (4D BHC: passes 2 and 3 submitted; segmentation check)
+- Ziyun: run passes 2 and 3, and check the masks, because the recon shows a shadow, possibly a foam holder.
+  Jobs (preemptible): blend_theta pass 2 19663174, pass 3 19663175, control pass 3 19663176, metrics 19663177 (pass 2)
+  and 19663178 (pass 3).  The new root's control is now a folder with links to the October pass 1 and 2 and the
+  new pass 3, so nothing is written into the October results.
+- Segmentation check (seg_check.py and counts on the login node; README section and seg_check/ figures in
+  `Slides/2026/1130/Claude outputs/bhc4d_blend_theta/`): (1) moving frames lose 31% of the metal voxels (30,790 ->
+  21,220 per frame) to the plastic class (plastic above 0.05: 13,400 -> 20,800), so the metal sinogram misses about
+  a third of the spring there; (2) a holder plate at slices 89-132 fills the field of view, is plastic inside the
+  segmentation cylinder, and has a bright truncated rim outside it (7,570 voxels per frame above the metal
+  threshold beyond radius 59.45, none labeled metal); (3) the bottom 10 slices hold a metal base (6,307 voxels per
+  frame) that is in neither mask; (4) the faint haze around the object is below the air/plastic threshold.
+
 ### 2026-11-30 (4D BHC: test result, interpolation with a theta per frame works)
 - Jobs (preemptible, started within minutes although the 3 normal slots were full): smoke 19662472 passed
   (MACE4DModel.recon_plastic_metal on 6 frames ds4: shape, finite, pass logs, flags restored), blend_theta 19662473
