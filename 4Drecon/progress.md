@@ -45,6 +45,25 @@
 
 ## Log
 
+### 2026-11-30 (4D BHC: test of interpolation with a theta per frame, set up, not submitted)
+- Ziyun asked why the blueprint's questions were needed, since the idea is the October blend.  Answer: only one
+  question is open.  Blend (one theta) lost its gain in moving frames (streaks within 1-6 voxels: still -10%,
+  moving -2%; frame copies with theta per frame -12% and -11%), and the two arms differ in two factors.  Ziyun said
+  yes to one test arm: interpolation with a theta per frame.
+- Code: `correct_sino_plastic_metal_4d(method='blend', fit='frame')` in beam_hardening_4d.py (4dbhc, uncommitted).
+  Each frame fits theta to its views of the blended sinograms; the corrections are mixed with the blend weights
+  (blend_frames_to_views).  Synthetic check (scratch, fake linear projector): the three October paths are
+  byte-identical to the October code; the new path equals a hand mix.
+- Overhead (from the 3D IPMR timing logs): fit 0.5 s (phantom) and 2.2 s (board) per pass, correction 0.1 s, against
+  40-43 s of projections and 355-780 s of MBIR; theta per frame about doubles the fit and correction work and lowers
+  the fit's peak memory.
+- Gautschi: code `~/PycharmProjects/scripts/2026/1130/bhc4d_blend_theta/`, output
+  `~/Desktop/data/output/2026/1130/bhc4d_blend_theta/` (mbirtorch_4dbhc copy, links base, control, frame_theta, blend
+  to the October results).  Local record: `Slides/2026/1130/Claude outputs/bhc4d_blend_theta/` (README, scripts).
+  Job: RUN=blend_theta EXTRA="--pin_regularization --metal_rays_only", 15 min, then RUN=metrics
+  ARMS="control frame_theta blend blend_theta".  Not submitted: the group cap (gres/hp_gpu=3) was full with 7
+  normal jobs pending and the one burst slot taken; waiting for Ziyun's yes and choice of QOS.
+
 ### 2026-11-30 (4D BHC blueprint: Theory page for review)
 - Ziyun's idea: IPMR in 4D.  Segment every frame, interpolate the plastic and metal masks in time to a 4D mask,
   correct the sinogram, then MACE4D.  Blueprint set (software kind of Greg's kit): `Lilly/4DCT/Blueprints/4d_bhc/`
@@ -140,6 +159,13 @@
   numbers are final.  Never suggest asking Lilly about it.  Ziyun had said this before; it was in no note.  It is
   also why Table V and Figs. 8 and 9 were not extended to NMAR-MBIR and MBIR-BHC: the analysis cannot be rerun.  Do
   not flag that as a gap.
+- 13:15: Ziyun removed the internal comments from main.tex (13:11) and supplementary.tex (13:15, with the unused
+  \todo macro).  Only dividers and neutral layout notes are left.  Scratch builds: 15 and 5 pages, no errors, same
+  text.  response_letter.tex still has its internal comment blocks (matters only if the .tex is uploaded).
+- Package emailed to Javad Eshraghi and John Toaquiza (cc Charlie, Greg), subject "IPMR paper revision", asking
+  whether the revision needs CLEAR again.  Javad replied the same day: he submitted the paper to CLEAR and asked for
+  an expedited review.  CLEAR normally takes about two weeks; the TCI deadline is 12-11.  WAITING on Lilly; ask TCI
+  for an extension if CLEAR will not be done in time.
 - Proofreading rule (Ziyun, 11-30): report errors only, give the full corrected sentence once, no style rewrites, and
   do not re-raise an item Ziyun has decided to keep.
 - Ziyun decided not to mention the Fig. 4 ROI change in the letter (the larger ROI covers the streak triangle between
