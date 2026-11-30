@@ -26,7 +26,7 @@
   removal (CMB polarimetry), and order tracking (vibration analysis).  The same artifact is treated in CT (partial
   scan artifacts, eSMART-RECON, RSTAR4D) and dynamic MRI (UNFOLD, DISPEL) by periodic-schedule filters or
   data-driven components.  Review and .bib in Slides/2026/1105/Claude outputs/sor_literature; see the 11-05 log entry.
-- 4D beam hardening correction (2026-10-19, branch 4dbhc, uncommitted): option 1a (frame copies, theta per frame, metal rays only) cuts near-metal streaks ~12% on Tella ds2 24 frames; the 3D clamp at rays without metal causes haze and a 4% plastic drop; see the 10-17 and 10-19 log entries
+- 4D beam hardening correction (2026-10-19, branch 4dbhc, uncommitted): option 1a (frame copies, theta per frame, metal rays only) cuts near-metal streaks ~12% on Tella ds2 24 frames; the 3D clamp at rays without metal causes haze and a 4% plastic drop; see the 10-17 and 10-19 log entries; 2026-11-30 blueprint of Ziyun's 4D IPMR idea started (Theory for review, `Lilly/4DCT/Blueprints/4d_bhc/`), see the 11-30 log entry
 - Single-view: ON HOLD (Ziyun, 2026-11-30); the literature search stopped in August
 - MAR + multi-slice fusion: pipeline validated end to end on two real Lilly datasets; see `mar_fusion/progress.md`
 - MACE4D port to mbirtorch (Greg's plan, `mbirtorch_plans/plans/features/mace4d/mace4d_migration_plan_v2.md`):
@@ -44,6 +44,26 @@
   see the 09-29 log entries
 
 ## Log
+
+### 2026-11-30 (4D BHC blueprint: Theory page for review)
+- Ziyun's idea: IPMR in 4D.  Segment every frame, interpolate the plastic and metal masks in time to a 4D mask,
+  correct the sinogram, then MACE4D.  Blueprint set (software kind of Greg's kit): `Lilly/4DCT/Blueprints/4d_bhc/`
+  (index.html, theory.html for review, decisions.md with no entries).  Not published.  Opened in Safari (MathML).
+- Linear interpolation of the frame material images, projected at each view, equals the same interpolation of the
+  frame sinograms (projection is linear).  So no mask per view is ever formed, and this is method='blend' of
+  beam_hardening_4d.py (October arm 2).  Binary masks interpolated and then thresholded give the nearest frame.
+- Size: int8 labels of all frames are 1/4 of the float32 4D image (Tella ds2, 24 frames: 0.15 vs 0.59 GB).  Work:
+  1 + K forward projections of the 4D image per pass.
+- Theta across 3D IPMR passes, read from the timing study logs (IPMR_paper/timing/results/gautschi/*/timing.json,
+  mbirjax 0.7.3, 3 passes, last qp_solve of each pass, normalized units): the plastic coefficient changed 0.1%
+  (phantom), 0.2% (board), 4.4% (two_rods) from pass 2 to 3; the first-degree cross and metal coefficients changed
+  4% to 54% in the same step (phantom p*m 3.73/2.90/2.32, m 1.55/2.62/3.34).  Hypothesis, not checked: part of this
+  is the per-pass normalization by the sinogram max and the correlation of m, m^2, m^3, so the fitted curves change
+  less than the coefficients.
+- Found: the IPMR paper's correction uses gamma * median(G_p); mbirjax 0.7.3 and mbirtorch use gamma * mean(G_p).
+- Open on the page, with recommendations: Q1 review (Charlie), Q2 interpolation or nearest frame (linear), Q3 one
+  theta or one per frame (one), Q4 moving plastic (interpolate), Q5 passes (one), Q6 a one-factor-at-a-time test on
+  the October setup before the Software Architecture page (yes, as a linked experiment blueprint).
 
 ### 2026-11-30 (4D catch-up after the IPMR revision: decisions, 4D BHC status, 120 vs 60 degree slide proposed)
 - Ziyun: the 4D viewer is done, and the single-view sub-project is on hold (Status and goal.md updated).
