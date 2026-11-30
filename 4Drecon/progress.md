@@ -45,6 +45,88 @@
 
 ## Log
 
+### 2026-11-29 (SOR: jitter plot colored by center angle, deck v4 for Charlie)
+- Ziyun rearranged v3 (titles now say "4D PnP" on slides 6 and 7; the voxel plot moved from the model slide onto
+  "Jitter Follows the Sensor Angle", deck slide 8, beside the GIF cropped to the circle and the list; new bullets)
+  and asked for a clearer plot: each frame has a center angle, and this gives the periodic jitter.
+- New plot `sor_theory_slides/sor_jitter_by_angle.png` (`make_jitter_angle_plot.py`): the same static voxel
+  (z = 364, row 70, column 304, 4D MACE without dejitter) over four turns, frames 12 to 35, each frame colored by its
+  center angle in the GIF's colors, alternate turns shaded, a "one turn" arrow; no harmonic fit.  Angles are taken
+  along the direction of travel (stored angles negated): 58.75 ... 358.75 deg, within 1.25 deg of the GIF's values.
+- `swap_jitter_plot.py` wrote `for_charlie/4DCT_slides_SOR_theory_v4.pptx` from Ziyun's saved v3 (v3 unchanged; a
+  stale lock file of v3 from 11-25 is in the folder).  Same position and size, crop removed.  Validated and checked
+  as a LibreOffice render; not yet seen in PowerPoint.
+- Earlier the same day Ziyun asked whether the model slide is in the blueprint and whether Charlie will follow it.
+  Answer: theta_t, p, the harmonics m = 1..p and the coefficients are in the blueprints; the additive object term
+  s_v(t) and the per-voxel notation are not.  The gap: nothing states that the object motion does not follow
+  theta_t (the cost the temporal filter blueprint names, and what Greg asked to state on 11-25).  Also flagged:
+  slides 10, 11, 12 and 14 still say "4D MACE".  A v4 edit was offered; Ziyun rearranged the slides instead.
+
+### 2026-11-27 (IPMR: four-member panel on the reviews against the revision; nothing changed)
+Panel: Reviewer 1 round two, Reviewers 2 and 3 round two, an editor's checker (fresh builds: main 15 pages, supplement
+5, letter 7), and a numbers auditor.  The items Ziyun already decided were excluded.  Dropbox state of 11-27 18:17.
+- Clean: all 60 pointers of the letter; every cell of Tables IV, VII, S1, S2; the ratios 1.8-2.7, about 150, 55-86,
+  2.4-3.3; 4.2e9; the simulation description against the code; no TODO, undefined reference, GDT or NMAR+MBIR left.
+- Fig. 4 (checked by Claude): the ROI radius went from 25 to 35 voxels (plot_simulation_6_metal_zoomedin_v6.py, 11-03);
+  the letter does not say so.  The FDK and MBIR volumes are those of round one.  ROI 25 with GT 0.0345: FDK 0.0345,
+  MBIR 0.0331, IPMR 0.0324.  ROI 35: 0.0302, 0.0308, 0.0321.  IPMR is 6 to 7% below GT with both.
+- Table V (checked): Lilly slide 8 gives V_ideal = "Master mask of Plastic volume ideal_not for calculation
+  (manipulated)" 25216.795 - metal 519.571, and "recon-4 itself becomes moment of truth".  The metal-free reference is
+  24585.863, "not a comparison baseline" (IPMR +0.45%, no constraints -0.13% against it).  The documents do not say
+  which scan the master mask came from; main.tex L1086 says the no-metal scan.  To confirm with Lilly.
+- R3-1: the three segmenters give masks within Dice 0.990-0.999 of Otsu (panel).  Letter L146 and L273 point to the
+  end of II-B for wrong segmentation cases; that paragraph is only about several plastics.
+- S-III (checked): no text interprets Fig. S9.  beta at pass 3: 0 -> 0.0987, 1e-5 0.206, 1e-4 0.349, 3e-4 0.153,
+  1e-3 0.156, 2e-3 0.126, 5e-3 0.133 (MBIR 0.152).  Not monotone; cause unknown.  NSI Figs. 5-6 use beta 0 and the
+  multi-metal simulation order 2 (also in the public repo), against Table II's 0.002 and 3.
+- Baselines (checked): MBIR-BHC is order 2 on mbirtorch, 30 iterations in the simulations (still improving), 50 on the
+  scans; the paper says none of it, and L838 now says "all methods" use MBIRJAX (an unmarked change).
+- Figs. 12-13 and Table VII (checked): board 300 views, phantom 450 views, detector binning 2; not stated.  The
+  left-wall stripes boxed in 12(d),(e) are also in 12(a),(b) and absent from the round-one figure.  In 13(f) the
+  connector pins merge, as in round one.
+- Fig. 6(g), RMS deviation from the metal-free profile (panel, not rechecked): IPMR 0.0026, NMAR-MBIR 0.0082,
+  MBIR-BHC 0.0089, no constraints 0.0100, MBIR 0.0106, FDK 0.0203 /mm.
+- Run time (checked): IV-F "1.8 to 2.7" against Table S2's 2.2-3.4; the letter's 1.7-9.1 s are the Table S2 runs, not
+  Table VII; Table VII FDK 4.7 and 5.0 s are the warm-up calls (timed 1.48 and 1.57 s).
+- Small: Table IV multi-metal rows are slice 128 only; letter R1-3 lacks the NRMSE/SSIM answer (panel: 91% of IPMR's
+  squared error is in the first voxel layer at the metal); R1 minor 5 says "added" for a 512 -> 256 correction; the
+  public simulation_spectrum.py has kvp=95.
+
+### 2026-11-26 (IPMR: Charlie's R1C2 rewrite reviewed; full proofread of main, supplement, response letter)
+- Charlie rewrote the R1C2 paragraphs on 11-25 (baseline: backup/main-v3.tex, 18:59). Section II-B keeps m_k as a
+  physical path length (L_0 = p, L_k = m_k), with a footnote; Section III-A ("Estimation of Beam-hardening
+  Parameters", NOT III-B) explains that Algorithm 2 projects the metal-masked recon, so m_k is unitless and only
+  rescales the BH parameters. Ziyun applied the grammar fixes and a new R1C2 response.
+- Proofread found: the R1C2 response cites Section III-B (should be III-A); abstract and Sec. I say all datasets
+  are public, but IV-D uses nine proprietary Lilly datasets; Fig. 4 caption "roughly 50x slower" has no source
+  (Table VII gives 55-86x); Summary says "as good or better than MBIR-BHC" although MBIR-BHC wins Table IV;
+  Table VI SDD/SOD = 2.31, not 2.37; supplement S-II uses two baselines (0.4% vs Otsu, 0.7% vs true masks);
+  "internal sinogram" (main L245) is no longer defined; letter R1C4 says 0.0004% is partly chance while the paper
+  still claims three orders of magnitude. Nothing was edited by Claude.
+- Ziyun declined (do not suggest again): adding the USB connector/solder classification to the paper (R1C5),
+  an outer-loop sentence in the R1 minor 7 response, and moving the scatter discussion into the paper (R3C5).
+- 19:26 sync: Ziyun fixed most grammar items, the III-A reference, 'internal sinogram' and the loss-fraction symbol,
+  and renamed NMAR+MBIR to NMAR-MBIR. Still open then: Table IV/VII headers, letter R1C6 and the Fig. 6(g)
+  legend still say NMAR+MBIR; 'Jin et al..' (letter L78); 'consists of plastic component' (main L1080); and the
+  content items (public-data claim, 50x, 'as good or better', 2.37, 0.4%/0.7%, three orders of magnitude).
+- Ziyun kept all six content items as they are (do not raise again): public-data claim with the nine Lilly sets,
+  Fig. 4 '50x', 'as good or better' (meant visually), Table VI magnification 2.37 (calibrated value, differs from
+  SDD/SOD by design), 'three orders of magnitude', and the 0.4%/0.7% baselines in supplement S-II.
+- Fig. 6(g) legend now says NMAR-MBIR: label changed in Revision_codes/fig6_nsi_phantom_roi_profile.py and the
+  script re-run into Revision_figures/fig6_nsi_phantom_roi_profile/ (previous outputs in
+  fig6_nsi_phantom_roi_profile_backup_2026-11-26_NMAR+MBIR/). Only the legend text changed; the ROI panels differ
+  only by PDF creation date.
+- 19:43 sync: Ziyun switched Fig. 6(g) in main.tex to demo_cross_section_plot_line_styles.pdf (the new NMAR-MBIR
+  version, uploaded to Overleaf; the A1-style demo_cross_section_plot.pdf was removed there) and fixed the typos and
+  table headers. Left then: letter L152 (R1C6) still says NMAR+MBIR; Table VII header splits as NMAR / -MBIR.
+- 2026-11-27: main.tex switched to IEEE journal style (Ziyun changed the class; Claude replaced the conference
+  author blocks with names plus \thanks affiliation footnotes and dropped the unused 'lettersize' option).
+  Builds clean at 15 pages (16 in conference style). Plan for TCI upload: clean (no red) main PDF as the
+  'Formatted (Double Column) Main File', red-marked or latexdiff version as a supporting document,
+  supplement, response letter, ORCIDs; due 2026-12-11.
+- Decision (2026-11-27): keep the hand-marked red version (no latexdiff). Ziyun sends it, the supplement and the
+  letter to the Lilly co-authors first, then builds the clean version and submits both to TCI.
+
 ### 2026-11-25 (Blueprints: Greg's review, placement of P decided, SOR filter in the 4DCT set)
 - Greg answered Ziyun's email, which linked only the temporal filter set.  His specific comments are on the October
   SOR blueprints (648), which that set links to: the sentence "a function of theta alone, and it must be periodic"
