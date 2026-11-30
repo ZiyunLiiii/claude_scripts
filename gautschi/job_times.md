@@ -52,7 +52,8 @@ All jobs on ai use H100 GPUs.  "Frames" are frames of 48 views (120 degrees), as
 | Simulation of a SimRack dataset | 2400 views x 5 sub-angles, 99 frames of ground truth | 1 L40S (smallgpu) | 10.7 and 9.7 min | 16850958, 16899305 | 20 min |
 | Simulation of SimRack-2 | same size | 1 GPU | 5.0 min | 16907878 | 10 min |
 | 4D beam hardening correction, one pass | Tella_15cP downsampled 2, 24 frames | 1 GPU | 5 to 8 min | 17061357-61, 17069354-8 | 15 min |
-| 4D BHC, blend with theta per frame, one pass (preemptible QOS) | Tella_15cP downsampled 2, 24 frames | 1 GPU | 5.4 min (correction 15 s) | 19662473 | 15 min |
+| 4D BHC, blend with theta per frame, one pass (preemptible QOS) | Tella_15cP downsampled 2, 24 frames | 1 GPU | 5.3 to 5.6 min (correction 15 s) | 19662473, 19663174-5 | 15 min |
+| 4D BHC control pass (MACE4D from the previous pass, no correction, preemptible QOS) | Tella_15cP downsampled 2, 24 frames | 1 GPU | 4.9 min | 19663176 | 15 min |
 | Smoke test of MACE4DModel.recon_plastic_metal | Tella_15cP downsampled 4, 6 frames, 1 iteration per pass | 1 GPU | 1.4 min | 19662472 | 10 min |
 | 4D BHC metrics (bhc4d_metrics.py, 5 arms) | 24 frames, 130 x 130 x 364 | 1 GPU | 0.9 min | 19662474 | 10 min |
 | Static phantom jitter test | MBIR or MACE4D of 60 deg frames | 1 GPU | 3 to 4 min | 16884364-6 | 10 min |

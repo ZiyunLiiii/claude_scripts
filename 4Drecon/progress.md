@@ -57,6 +57,11 @@
   segmentation cylinder, and has a bright truncated rim outside it (7,570 voxels per frame above the metal
   threshold beyond radius 59.45, none labeled metal); (3) the bottom 10 slices hold a metal base (6,307 voxels per
   frame) that is in neither mask; (4) the faint haze around the object is below the air/plastic threshold.
+- Passes result (all jobs completed; blend_theta vs control of the same iterations, streak index within 1-6 voxels):
+  still frames -13.2% / -18.9% / -21.3% after passes 1 / 2 / 3; moving frames -11.8% / -7.5% / -11.5%; within 1-3
+  voxels -12.5% / -11.9% / -15.7%; metal mean -8.1% / -10.6% / -13.8%; plastic within 3 voxels -3.4% / -2.4% /
+  -6.2%; plastic 20+ voxels -0.2%.  Passes help still frames only; the metal mean keeps falling (no ground truth).
+  Theory Q5 now recommends one pass by default (moving frames gain nothing) and a simulation with ground truth.
 
 ### 2026-11-30 (4D BHC: test result, interpolation with a theta per frame works)
 - Jobs (preemptible, started within minutes although the 3 normal slots were full): smoke 19662472 passed
