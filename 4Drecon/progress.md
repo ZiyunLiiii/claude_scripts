@@ -62,6 +62,10 @@
   blend_theta 19706383 (afterok base, 35 min), metrics 19706384 (afterok both, 20 min).  Code
   `~/PycharmProjects/scripts/2026/1201/bhc4d_fullres/`, output `~/Desktop/data/output/2026/1201/bhc4d_fullres/`, local
   README and scripts `Slides/2026/1201/Claude outputs/bhc4d_fullres/`.
+- RESULT (all jobs about 7.5 min on 2 GPUs, metrics 3 min): blend_theta vs control at full resolution: streak
+  index 1-3 voxels -10.5%, 3-6 voxels -16.1%, still frames -10.6%, moving frames -11.8%; metal mean -6.7%; plastic
+  1-3 voxels -7.2%, 20+ voxels +0.1%.  About the same gain as at downsampling 2, so the count averaging before the
+  log is not the main limit.  Figures fullres_yz.png and fullres_axial_z150.png in the local folder.
 
 ### 2026-12-01 (4D BHC: metal masks shown in the 4D viewer)
 - Ziyun asked to see the interpolated metal masks in the 4D viewer.  make_mask_views.py (login node, 47 s) wrote
