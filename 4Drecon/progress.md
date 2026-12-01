@@ -45,6 +45,17 @@
 
 ## Log
 
+### 2026-12-01 (4D BHC: the slice that shows the gain best)
+- Ziyun asked for the slice where BHC shows the clearest drop of artifacts against the control.  Data: the 11-30
+  ds2 test, blend_theta vs control, passes 1 and 3 (full resolution still in the queue).  Searches on a Gautschi
+  login node (scripts and README in `Slides/2026/1201/Claude outputs/bhc4d_best_slice/`).
+- Streak index (z high-pass, 1-6 voxels from metal) falls most at frame 0, axial z 110 (-29% pass 1, -50% pass 3),
+  but that slice does not look better: within the slice the holder plate std rises 6.77e-3 -> 7.67e-3 (+13%).
+  A search by std within axial slices picks frames 12-20, z 93-124, but that drop is the blurred coil (plastic class)
+  getting dimmer, not fewer artifacts.
+- Chosen figure: frame 0, x 84 (z bands next to the coil: -20% pass 1, -38% pass 3), `frame0_x84_control_vs_bhc.png`.
+  The visible change is small; BHC also lifts the holder plate beside the coil by about 2e-3 at all distances.
+
 ### 2026-12-01 (4D BHC at full resolution: submitted)
 - Ziyun: test the data without downsampling on part of the frames.  Same design as the 11-30 test with
   --downsampling 1, frames 0-23, 2 GPUs per run, preemptible: base 19706381 (35 min limit), control 19706382 and
