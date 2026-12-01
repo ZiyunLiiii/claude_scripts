@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-12-01 (Stripes in the air of moving frames: MACE4D in 60 degree frames)
+- Ziyun asked what the vertical stripes in the y-z plane of moving frames are (frame 16: from the coils through the
+  air to the edge of the field of view; frame 0 has none; BHC does not remove them).  My guess was motion of the
+  coils within the views of one frame.  Ziyun asked to reconstruct the same times in 60 degree frames.
+- Job 19707466 (preemptible, 1 H100, 9 min 45 s): base stage of bhc4d_run.py, ds2, 12 frames per rotation, overlap
+  2, 49 frames (views 0-599), otherwise as the 120 degree base.  60 deg frame 2t + 1 matches 120 deg frame t.
+  Code `~/PycharmProjects/scripts/2026/1201/mace60/`, output `~/Desktop/data/output/2026/1201/mace60/`, README,
+  scripts and figures `Slides/2026/1201/Claude outputs/mace60/`.
+- RESULT: 60 degree frames do not reduce the stripes.  Air RMS (true value 0, 1e-3): still 1.28 (120) vs 1.91 (60),
+  moving 4.09 vs 4.19, frame 16 / 33 3.29 vs 3.63; both rise from about view 280, where the spring starts to move.
+  Frame 33 shows the same stripes at z 140-190 as frame 16.  The motion-within-a-frame guess is not confirmed; more
+  limited-angle error in 60 degree frames and the MACE4D time prior can hide a gain.
+
 ### 2026-12-01 (4D BHC: the slice that shows the gain best)
 - Ziyun asked for the slice where BHC shows the clearest drop of artifacts against the control.  Data: the 11-30
   ds2 test, blend_theta vs control, passes 1 and 3 (full resolution still in the queue).  Searches on a Gautschi

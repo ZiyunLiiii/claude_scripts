@@ -56,6 +56,7 @@ All jobs on ai use H100 GPUs.  "Frames" are frames of 48 views (120 degrees), as
 | 4D BHC control pass (MACE4D from the previous pass, no correction, preemptible QOS) | Tella_15cP downsampled 2, 24 frames | 1 GPU | 4.9 min | 19663176 | 15 min |
 | MACE4D or 4D BHC run, full resolution, preemptible | Tella_15cP not downsampled, 24 frames, 10 iterations | 2 GPUs | 7.5 min (correction 42 s) | 19706381-3 | 20 min |
 | 4D BHC metrics, full resolution | 24 frames, 260 x 260 x 728, 3 arms | 2 GPUs | 3.3 min | 19706384 | 10 min |
+| MACE4D in 60 deg frames from FDK, preemptible | Tella_15cP downsampled 2, 49 frames of 24 views, 10 iterations | 1 GPU | 9.8 min (the 120 deg base of the same views: 5.1 min) | 19707466 | 20 min |
 | Smoke test of MACE4DModel.recon_plastic_metal | Tella_15cP downsampled 4, 6 frames, 1 iteration per pass | 1 GPU | 1.4 min | 19662472 | 10 min |
 | 4D BHC metrics (bhc4d_metrics.py, 5 arms) | 24 frames, 130 x 130 x 364 | 1 GPU | 0.9 min | 19662474 | 10 min |
 | Static phantom jitter test | MBIR or MACE4D of 60 deg frames | 1 GPU | 3 to 4 min | 16884364-6 | 10 min |
