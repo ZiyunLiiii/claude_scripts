@@ -57,6 +57,12 @@
 - Comparison viewer (Ziyun's request): serve_compare4d.sh on login04, port 8989, panels no BHC (control pass 1),
   BHC 1 pass (blend_theta pass 1), BHC 3 passes (blend_theta pass 3), window 0-0.05; opened at frame 16, z 54 in
   the browser pane and in Ziyun's browser.  The mask viewer still runs on port 8988.
+- Ziyun: BHC does not look better.  Agreed: the gain is small and near the metal; the largest artifacts (holder rim,
+  frame blur, blurred coils labeled plastic) are not beam hardening.  Ziyun asked if the bands between the coils are
+  beam hardening.  4D frame 2 vs the October 3D full-turn reconstruction of the still part (still3d): the bands are
+  in the 3D image too, so they come from the metal physics, not the 120 deg frames or motion.  Streak RMS 1-6 voxels:
+  4D 0.0147 -> 0.0120 with BHC (-18%), 3D 0.0256 -> 0.0235 with 3D IPMR (-8%; 3D noisier, compare within pairs).
+  BHC in 3D or 4D leaves most of the bands on this scan.  Figure seg_check/streaks_4d_vs_3d.png.
 
 ### 2026-11-30 (4D BHC: passes 2 and 3 submitted; segmentation check)
 - Ziyun: run passes 2 and 3, and check the masks, because the recon shows a shadow, possibly a foam holder.
