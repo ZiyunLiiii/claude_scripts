@@ -45,6 +45,20 @@
 
 ## Log
 
+### 2026-12-01 (4D IPMR slides added to Ziyun_26_1203.pptx)
+- Ziyun asked for English slides in `Slides/2026/Ziyun_26_1203.pptx`: one experiment slide, one slide on extending
+  IPMR from 3D to 4D MACE, then result slides with GIFs.  No numbers on the slides (no ground truth; numbers only
+  for private reference).  Settings and motivation only; Ziyun's reading is that the extension has a limited effect.
+  Everything at full resolution.  GIFs use whole y-z slices (no crop), one row per method, stacked.  The GIF
+  comparison includes per-frame MBIR as a reference row, not called a baseline.
+- Full-res runs submitted for the deck (preemptible): 60 deg MACE4D 19710041 (2 H100, 13 min 8 s), 3D MBIR and 3D
+  IPMR of views 0-143 19710042 (3 min 51 s).  Per-frame MBIR reused from `output/2026/1006/tella_15cP/mbir`
+  (same frames and grid, cross-correlation shift 0).
+- Slides 11-16 appended after the 11-30 slides (experiment, extension, per-frame MBIR / 4D MACE / 4D MACE + IPMR
+  GIF, 3D full turn 2 x 2, 120 vs 60 deg GIF, summary).  Validated with the pptx skill; GIFs need a look in
+  PowerPoint (LibreOffice shows only the first frame).  Deck before: `Slides/2026/1201/Claude
+  outputs/deck_1203_ipmr/Ziyun_26_1203_before_ipmr_slides.pptx`; README, scripts and media in the same folder.
+
 ### 2026-12-01 (Stripes in the air of moving frames: MACE4D in 60 degree frames)
 - Ziyun asked what the vertical stripes in the y-z plane of moving frames are (frame 16: from the coils through the
   air to the edge of the field of view; frame 0 has none; BHC does not remove them).  My guess was motion of the
