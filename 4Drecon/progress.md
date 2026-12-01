@@ -45,6 +45,23 @@
 
 ## Log
 
+### 2026-12-01 (Dark streaks between the coils come from the limited angle)
+- Ziyun saw that 3D MBIR of one full turn has no dark streaks between the coils, while 120 deg frames do.  Test:
+  3D MBIR (job 19716099) and FDK (19716741) at full resolution of 144 views / 360 deg, 48 views / 360 deg (every
+  third view), and 48 views / 120 deg (views 48-95), same settings.  README and figures
+  `Slides/2026/1201/Claude outputs/mbir3d_views/`.
+- RESULT: the dark streaks appear only with 48 views / 120 deg, so they come from the limited angle, not from the
+  number of views.  48 / 360 gives fine radial streaks instead.  At axial z = 200 the coil ring becomes a diamond
+  (MBIR) or a lens (FDK) with 120 deg.  This is why IPMR cannot remove them.
+- Dark sectors in the 360 deg axial slice at z = 150 lie only at z 100-165, below the holder plate face (z ~165);
+  likely circular cone-beam incompleteness far from the central slice plus truncation (reading, not tested).  Use
+  axial slices inside the plate (z = 200).
+- The autoinjector (AI, `output/2026/0702/slides/recon_ai_*`) has the spring axis normal to the rotation axis, so rays
+  run along the spring through many wires; Tella's spring axis is along the rotation axis, so a ray crosses one coil
+  turn.  This explains strong metal artifacts in AI and weak ones in Tella with full angular coverage.
+- Deck slide 6 replaced by bullets "IPMR in 4D MACE" (no 3D method), on Ziyun's 15:17 edit of the deck; the edited deck
+  is saved in `deck_1203_ipmr/`.
+
 ### 2026-12-01 (4D IPMR slides added to Ziyun_26_1203.pptx)
 - Ziyun asked for English slides in `Slides/2026/Ziyun_26_1203.pptx`: one experiment slide, one slide on extending
   IPMR from 3D to 4D MACE, then result slides with GIFs.  No numbers on the slides (no ground truth; numbers only
