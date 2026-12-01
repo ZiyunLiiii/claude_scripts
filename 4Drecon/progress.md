@@ -45,6 +45,16 @@
 
 ## Log
 
+### 2026-12-01 (4D BHC: metal masks shown in the 4D viewer)
+- Ziyun asked to see the interpolated metal masks in the 4D viewer.  make_mask_views.py (login node, 47 s) wrote
+  three float16 volumes (93 display points = 4 per frame step, 1.14 GB each) to
+  `~/Desktop/data/output/2026/1130/bhc4d_blend_theta/mask_views/`: base 4D image of the nearest frame, metal mask of
+  the nearest frame, and the mask interpolated in time.  Served with serve_masks4d.sh on login04 (the login node
+  allows 10 GB per user), tunnel on port 8988, opened in the browser pane at 1000 x 900.
+- Seen in the t-z plane at x 65, y 40: coils at z 60-90 (peak 0.12-0.19) are metal in every frame; coils at z
+  100-180 peak at 0.04 in frames 0-10 and 0.07-0.11 in frames 11-23, around the metal threshold 0.079, so they are
+  metal in some frames only.  The interpolated mask shows gray ramps where neighboring frames disagree.
+
 ### 2026-11-30 (4D BHC: passes 2 and 3 submitted; segmentation check)
 - Ziyun: run passes 2 and 3, and check the masks, because the recon shows a shadow, possibly a foam holder.
   Jobs (preemptible): blend_theta pass 2 19663174, pass 3 19663175, control pass 3 19663176, metrics 19663177 (pass 2)
