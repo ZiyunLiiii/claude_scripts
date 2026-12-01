@@ -54,6 +54,9 @@
 - Seen in the t-z plane at x 65, y 40: coils at z 60-90 (peak 0.12-0.19) are metal in every frame; coils at z
   100-180 peak at 0.04 in frames 0-10 and 0.07-0.11 in frames 11-23, around the metal threshold 0.079, so they are
   metal in some frames only.  The interpolated mask shows gray ramps where neighboring frames disagree.
+- Comparison viewer (Ziyun's request): serve_compare4d.sh on login04, port 8989, panels no BHC (control pass 1),
+  BHC 1 pass (blend_theta pass 1), BHC 3 passes (blend_theta pass 3), window 0-0.05; opened at frame 16, z 54 in
+  the browser pane and in Ziyun's browser.  The mask viewer still runs on port 8988.
 
 ### 2026-11-30 (4D BHC: passes 2 and 3 submitted; segmentation check)
 - Ziyun: run passes 2 and 3, and check the masks, because the recon shows a shadow, possibly a foam holder.
