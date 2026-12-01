@@ -45,6 +45,13 @@
 
 ## Log
 
+### 2026-12-01 (4D BHC at full resolution: submitted)
+- Ziyun: test the data without downsampling on part of the frames.  Same design as the 11-30 test with
+  --downsampling 1, frames 0-23, 2 GPUs per run, preemptible: base 19706381 (35 min limit), control 19706382 and
+  blend_theta 19706383 (afterok base, 35 min), metrics 19706384 (afterok both, 20 min).  Code
+  `~/PycharmProjects/scripts/2026/1201/bhc4d_fullres/`, output `~/Desktop/data/output/2026/1201/bhc4d_fullres/`, local
+  README and scripts `Slides/2026/1201/Claude outputs/bhc4d_fullres/`.
+
 ### 2026-12-01 (4D BHC: metal masks shown in the 4D viewer)
 - Ziyun asked to see the interpolated metal masks in the 4D viewer.  make_mask_views.py (login node, 47 s) wrote
   three float16 volumes (93 display points = 4 per frame step, 1.14 GB each) to
