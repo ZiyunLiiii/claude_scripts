@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-12-02 (Group FDKs as columns of a matrix: SOR cannot go below the FDK of all views)
+- Ziyun proposed SOR on group reconstructions for sparse views: FDK of each group of views, each recon as one column
+  of a matrix.  Tried on the Mac (`fdk_partial_sum/sor_sparse_groups.py`, figure `sor_groups/sor_groups_views30.png`,
+  5 s): Shepp-Logan, 256 x 256 x 16, 30 views over 360 deg, 6 groups of 5 views (interleaved sets, or 60 deg arcs).
+- Relative L2 error against the phantom (all voxels): full FDK 0.5665 (head 0.280); one group alone 1.58 (sets) and
+  1.44 (arcs).  Columns (SOR with the group angle; for an interleaved set of n views the angle is n x its offset):
+  p = 1 1.21 / 1.25, p = 2 0.82 / 0.87, p = 3 0.5665 = the full FDK to 1.3e-6 in every column.  Rows (remove the r
+  leading left singular vectors of the deviations from the mean): sets no change (0.5665), arcs worse (0.577, head
+  0.280 -> 0.316).
+- Reading: for a static object the full-view sparse artifact is the same in every column, so no filter along the
+  groups can remove it; SOR at best gives each group the FDK of all views.  SOR helps sparse views only in 4D, where
+  the views cannot be pooled because the object moves.
+
 ### 2026-12-02 (FDK of parts of a scan add up to the full FDK, Shepp-Logan on the Mac)
 - Ziyun asked to reproduce on the Mac that partial-angle FDKs add up to the full FDK.  Script and figure:
   `Slides/2026/1202/Claude outputs/fdk_partial_sum/` (fdk_partial_sum.py, fdk_partial_sum.png); mbirtorch on MPS,
