@@ -296,6 +296,14 @@
   so nothing on the Mac runs the code that the merge brought in.
 - Pull request 32 was unchanged until then: open, draft, head a315886, no comments (checked 2026-11-27).
 
+### 2026-12-02 (Spring ghost in still frames of 4D MACE comes from the DCT filter)
+- Ziyun saw the spring in still frames of the deck's 4D MACE GIF, where the spring goes later, and asked if the
+  earlier 4D MACE did this too.  Compared frame 2, y-z at x = 130: per-frame MBIR, 10-06 4D MACE without and with
+  the DCT filter (65 frames), 12-01 full-res control pass 1 (DCT, 24 frames).
+- RESULT: the ghost coils (z 240-440) are in both DCT runs and in neither per-frame MBIR nor 4D MACE without the
+  filter; the 65-frame October run shows them to z ~550.  Cause: the DCT dejitter filter acts on all frames at
+  once, as the SOR p = 8 ghost.  Figures and README `Slides/2026/1202/Claude outputs/mace_dct_ghost/`.
+
 ### 2026-12-01 (Dark streaks between the coils come from the limited angle)
 - Ziyun saw that 3D MBIR of one full turn has no dark streaks between the coils, while 120 deg frames do.  Test:
   3D MBIR (job 19716099) and FDK (19716741) at full resolution of 144 views / 360 deg, 48 views / 360 deg (every
