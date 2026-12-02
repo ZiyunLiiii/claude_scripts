@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-12-02 (SOR experiments: stride above 24 checked; stride 27 proposed)
+- Ziyun moved the stride-22 case of experiment 1 into experiment 2 (same frame cutting), and asked for a stride above
+  24, such as 30.  Prediction as before (`predict_strides.py` in the session scratchpad), motion of period 6 frames.
+- Stride 30 (4.8 fpr, 79 frames, 24 distinct angles): harmonic 4 of theta has period 6 frames exactly
+  (4 x 75 deg = 300 deg per frame), so SOR p >= 4 removes 100% of the motion; p = 3 keeps it but removes only 69% of
+  the angle error.  Stride 28 has the same trap at harmonic 6.  The trap is m x stride = +-24 (mod 144).
+- Stride 27 (5.33 fpr, 88 frames, 16 distinct angles, motion period 2.025 s = 1.125 turns): no harmonic ever lands on
+  the motion (27 m mod 144 is a multiple of 9, and 24 is not).  Motion removed / angle error removed: DCT 6 91 / 3.5,
+  DCT 5.33 2.9 / 57, SOR p = 3 0.8 / 69, SOR p = 6 1.7 / 96, SOR p = 8 1.8 / 100.  With 16 distinct angles, p = 8
+  spans every function of theta, so it removes every angle-locked artifact, as p = 3 does at 6 fpr.
+  `construct_time_frame_models` with frames_per_rotation = 144 / 27 and frame_overlap_factor = 48 / 27.
+- Proposed (waiting for Ziyun): stride 27 in place of 22 in experiment 2.
+
 ### 2026-12-02 (SOR experiments 1 and 2: designs checked from the frame angles; nothing submitted)
 - Ziyun asked for two experiments.  (1) A simulation with motion of period 6 frames in 120 degree frames, DCT at
   period 6 against SOR; Ziyun hopes that DCT removes the true motion and SOR does not.  (2) The measured phantom cut
