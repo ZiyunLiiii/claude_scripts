@@ -45,6 +45,17 @@
 
 ## Log
 
+### 2026-12-02 (4D sparse-view test on the Mac: SOR gives the static part the views of the whole scan)
+- `Slides/2026/1202/Claude outputs/sor4d_sparse_demo/` (sor4d_sparse_demo.py, figure), FDK only, 20 s on MPS.
+  Shepp-Logan 256 x 256 x 16 plus a disk (radius 10, +0.2) moving 80 voxels along one axis over 8 turns; 30 views per
+  turn that repeat every turn; frames of 10 views (120 deg), a new frame every 5 views (6 frame angles), 47 frames.
+  Truth = mean of the phantom over the views of the frame.  Scored on frames 2-44 (those with a one-turn FDK).
+- Relative L2 error static / moving, motion kept: frame FDK 1.053 / 0.681, 89.4%; SOR p = 1 0.792 / 0.531, 88.6%;
+  SOR p = 2 and 3 0.584 / 0.384, 88.4%; one-turn FDK 0.577 / 0.373, 77.0%; all-views FDK 0.576 / 0.426, 0%.
+- Reading: SOR lowers the static error by 45% to within 1.4% of the all-views FDK (the 30-angle floor) and keeps the
+  motion; pooling a turn reaches the floor but loses a quarter of the motion.  p = 2 and 3 are equal: harmonic 3 holds
+  almost no artifact here (odd harmonic).  Streaks from the moving disk stay (not angle-locked).
+
 ### 2026-12-02 (Group FDKs as columns of a matrix: SOR cannot go below the FDK of all views)
 - Ziyun proposed SOR on group reconstructions for sparse views: FDK of each group of views, each recon as one column
   of a matrix.  Tried on the Mac (`fdk_partial_sum/sor_sparse_groups.py`, figure `sor_groups/sor_groups_views30.png`,
