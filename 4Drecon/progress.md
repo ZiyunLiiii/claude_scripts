@@ -45,6 +45,23 @@
 
 ## Log
 
+### 2026-12-02 (SOR motion test, experiments 1 and 2: results)
+- All jobs completed (simulations 1-5 min, MBIR 13-15 min on 2 H100, analysis 19 s).  README section "Results" and
+  results/results.{md,json} in `Slides/2026/1202/Claude outputs/sor_motion/`; filtered slices (2.1 GB) on Gautschi.
+- All-voxel NRMSE (window ground truth), none -> DCT 6 -> SOR; motion kept by the MBIR in the moving region:
+  periodic arcs 0.3653 -> 0.2552 (-30.1%) -> 0.2415 (-33.9%), motion 72.5% -> 9.3% -> 0.0%;
+  shuffled6 arcs 0.3631 -> 0.3540 (-2.5%) -> 0.2480 (-31.7%), motion 88.5% -> 11.3% -> 82.0%, angle error removed
+  15% (DCT) and 100% (SOR);
+  oscillating stride 27: none 0.3613, DCT 6 -0.1% (motion 6.5%), DCT 5.33 -13.3% (motion 84.9%, angle error 57%),
+  SOR p = 8 -35.6% (motion 85.4% of 87.0%, angle error 100%);
+  SimRack-1 stride 27: none 0.3311, DCT 6 -1.2%, DCT 5.33 -14.1%, SOR p = 3 -20.9%, p = 6 -31.9%, p = 8 -35.1%.
+  Measured scan at stride 27: temporal variance removed DCT 6 4.0%, DCT 5.33 61.3%, SOR p = 8 88.4%; harmonic 1 is
+  the largest (RMS 34.4e-4); needs a visual check (no ground truth).
+- Every prediction from the frame angles alone held within a few points; SOR p = 3 at stride 27 removed 63-65% of the
+  angle error against 69% predicted.  In the periodic arcs SOR removes all of the motion and the NRMSE still falls 34%,
+  so the NRMSE alone hides the loss of motion; report motion kept with it.
+- Open: the sparse-view 4D test (setting given to Ziyun, waiting for a go-ahead); MACE4D runs wait (Ziyun).
+
 ### 2026-12-02 (SOR motion test, experiments 1 and 2: scripts written, smoke passed, chain submitted)
 - Scripts, README, and predictions: `Lilly/4DCT/Slides/2026/1202/Claude outputs/sor_motion/`; on Gautschi
   `~/PycharmProjects/scripts/2026/1202/sor_motion/`, output `~/Desktop/data/output/2026/1202/sor_motion/`, datasets
