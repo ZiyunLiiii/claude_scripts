@@ -45,6 +45,26 @@
 
 ## Log
 
+### 2026-12-02 (SOR: next research directions and experiment designs proposed; nothing run)
+- Ziyun asked what to do next for SOR besides the paper that Charlie suggested.  Generalization stays inside 4D CT.
+  The plan was given in the chat.  Nothing was run, and nothing was written outside this log.
+- Gap: every validation so far has slow, one-way motion (the SimRack-1 bar, the measured phantom), so the main
+  assumption (the object motion does not follow theta) has not been tested.  In a scan with steady rotation,
+  theta_t = omega t, so cos(m theta_t) is a sinusoid at m times the rotation frequency f_rot.  SOR is then a notch
+  filter on the object motion at m f_rot (folded by the frame rate), about 1/(T dt) wide (about +-6% of f_rot for
+  99 frames).  The DCT filter has the same notches.  No filter can tell motion at m f_rot from an angle-locked
+  artifact in such a scan.  The shuffled and random orders of 10-27 and 10-29 do not occur with steady rotation.
+- Proposed experiments, in order: (1) effect of SOR on true motion: the curve predicted from theta alone, then
+  SimRack-1 with the bar oscillating at f / f_rot = 0.5, 0.9, 0.97, 1.0, 1.03, 1.1, 1.5, 2.0, per-frame MBIR with no
+  filter, DCT, and SOR p = 3, and MACE4D at 1.0 and 1.5; (2) frame stride that does not divide a turn: SimRack-1 and
+  Phantom_30s_Run1 cut with a stride of 23 views (6.26 frames per rotation, 103 frames), per-frame MBIR, DCT at
+  period 6, SOR p = 3 and 6; (3) geometry errors that depend on the angle: shift or turn each view of the clean
+  SimRack-1 sinogram (constant offset, a shift of a sin(theta), detector turned in its plane), reconstruct with the
+  nominal geometry, then SOR; (4) fewer views: every 2nd and every 4th view of SimRack-1; (5) a rule for p from the
+  energy of each harmonic in the saved Gram matrices, on the Mac.  Tella_15cP as the second measured scan.
+- Proposed, not confirmed: new simulated datasets go under sor/datasets on Gautschi, and the oscillating motion is
+  written in the experiment's own script, so dl4dct does not change.
+
 ### 2026-12-02 (SOR: prerelease merged into `sor` again, pushed as fad23e3)
 - Ziyun asked me to merge the new `prerelease` into `sor`.  `upstream/prerelease` had moved from dfd0c2b to e98075b
   (pull request #38, 2026-11-27, by Greg): three commits that change only `mbirtorch/triton_cone.py`,
