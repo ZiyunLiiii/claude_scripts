@@ -45,6 +45,18 @@
 
 ## Log
 
+### 2026-12-02 (SOR motion test: rescored against the center-time truth; GIFs and figures)
+- analyze.py scores against the truth at the center time (Ziyun's rule); rerun on the Gautschi login node (40 s; the
+  preemptible job 19774095 waited on priority and was cancelled).  Old tables kept as results_window_truth.*.
+- Motion kept, MBIR / DCT 6 / DCT true / SOR: periodic 29.6 / 3.8 / - / 0.0%; shuffled6 47.7 / 6.0 / - / 44.8%;
+  oscillating stride 27 41.7 / 2.4 / 41.0 / 40.7% (p = 8).  NRMSE (center): shuffled6 0.3728 -> DCT 0.3664 (-1.7%) ->
+  SOR 0.2636 (-29.3%); osc stride 27 0.3736 -> SOR p = 8 0.2534 (-32.2%); SimRack-1 stride 27 0.3326 -> 0.2187 (-34.2%).
+- export_slices.py (Gautschi) wrote float16 y-z slices; make_figures.py (Mac) made gif_<dataset>.gif and
+  fig_<dataset>.png in `Slides/2026/1202/Claude outputs/sor_motion/figures/`; all sent to Ziyun.
+- New finding: SOR p = 8 at stride 27 leaves a ghost of the rack where it moves later (SimRack-1 and the measured scan);
+  harmonics 5 and 6 fold to 0.0625 and 0.125 cycles per frame and take slow motion.  Damage SimRack-1 stride 27: p = 3
+  0.7%, p = 6 8.9%, p = 8 9.1%.  SOR keeps the time-mean MBIR error (static voxel 18-20e-3 vs truth 23e-3).
+
 ### 2026-12-02 (4D sparse-view test: SOR from all view angles)
 - Ziyun asked to use all view angles of a frame instead of the center angle.  sor4d_sparse_demo.py now also builds P
   from c_t(m) = sum_j exp(i m phi_tj), m = 1 to 15 (all distinct columns at 30 angles per turn), centered, rank
