@@ -45,6 +45,20 @@
 
 ## Log
 
+### 2026-12-02 (SOR at stride 27 without harmonics 5 and 6)
+- score_harmonic_sets.py (Gautschi login node, 25 s; results/harmonic_sets.json, figures/ghost_<dataset>.png): SOR
+  with harmonics 1-3, 1-4, 1-8, and 1-4 + 7, 8 ("skip56").  Folded frequencies at stride 27 (cycles per frame):
+  1 0.1875, 2 0.375, 3 0.4375, 4 0.25, 5 0.0625, 6 0.125, 7 0.3125, 8 0.5.
+- SimRack-1 stride 27 (slow rack), NRMSE (center) / angle error removed / damage / ghost (1e-3, empty-now pixels of
+  the y-z slice): none 0.3326 / 0 / 0 / 0.75; 1-3 0.2641 / 65.2% / 0.7% / 1.14; 1-4 0.2448 / 84.5% / 1.2% / 1.28;
+  1-8 0.2187 / 100% / 9.1% / 2.13; skip56 0.2352 / 88.9% / 1.5% / 1.32.  The ghost of SOR 1-8 is gone with skip56
+  in the images (SimRack-1 and the measured scan, where it also doubled gear teeth).  The all-voxel NRMSE is still
+  lowest at 1-8: harmonics 5 and 6 carry 11% of the angle error over the whole volume, the ghost is local.
+- Oscillating bar at stride 27 (period 6 frames): skip56 damage 8.5% (1-8 8.9%, 1-4 1.0%): harmonics 7 and 8 fold
+  to 0.3125 and 0.5, near the second and third harmonics of the bar motion (0.333, 0.5).  Rule: leave out the
+  harmonics whose folded frequency lies where the motion has energy; slow motion -> leave out slow folded ones.
+- Measured scan: temporal variance removed 1-3 73.2%, 1-4 78.6%, skip56 81.8%, 1-8 88.4%.
+
 ### 2026-12-02 (SOR motion test: rescored against the center-time truth; GIFs and figures)
 - analyze.py scores against the truth at the center time (Ziyun's rule); rerun on the Gautschi login node (40 s; the
   preemptible job 19774095 waited on priority and was cancelled).  Old tables kept as results_window_truth.*.
