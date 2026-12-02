@@ -296,6 +296,13 @@
   so nothing on the Mac runs the code that the merge brought in.
 - Pull request 32 was unchanged until then: open, draft, head a315886, no comments (checked 2026-11-27).
 
+### 2026-12-02 (3D MBIR vs 3D IPMR on the still first turn, figures)
+- Ziyun asked for the still 360 deg MBIR vs IPMR (job 19710042, views 0-143, full res, IPMR 3 passes).  y-z x = 130
+  and axial z = 200 with the difference, `Slides/2026/1202/Claude outputs/still3d_mbir_vs_ipmr/`.  IPMR fills the
+  diagonal dark streaks out of the coil ring at z = 200, dims the coils, raises the air by up to ~0.005 and lowers the
+  plastic walls (the 3D clamp at rays without metal, still open in 3D).  Per-frame MBIR vs per-frame IPMR was
+  offered (24 full-res frames), not run.
+
 ### 2026-12-02 (4D BHC: full-res 4D metal mask in the 4D viewer)
 - Ziyun asked to see the segmented 4D metal mask.  The runs do not save masks; make_mask4d.py segments the full-res
   base (`1201/bhc4d_fullres/base`) one frame at a time (summed histogram, same Otsu code; equal to
