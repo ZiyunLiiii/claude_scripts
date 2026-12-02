@@ -45,6 +45,27 @@
 
 ## Log
 
+### 2026-12-02 (SOR motion test, experiments 1 and 2: scripts written, smoke passed, chain submitted)
+- Scripts, README, and predictions: `Lilly/4DCT/Slides/2026/1202/Claude outputs/sor_motion/`; on Gautschi
+  `~/PycharmProjects/scripts/2026/1202/sor_motion/`, output `~/Desktop/data/output/2026/1202/sor_motion/`, datasets
+  `~/Desktop/data/sor/datasets/`.  mbirtorch is a git archive of the fork branch `sor` at fad23e3; the DCT filter is
+  the prerelease e98075b `temporal_filter_matrix`, copied into analyze.py.  The oscillating bar is in the experiment's
+  own oscillation.py (front end 4.79 mm + 3 mm sin(2 pi t / period)); dl4dct (archive 3f4e660) is unchanged.
+- Experiment 1: SimRack-1-osc1.8s-arcs-periodic and -shuffled6 (period 6 frames).  Experiment 2: stride 27, 48 views
+  (88 frames, 16 distinct centers): SimRack-1-osc2.025s-stride27, SimRack-1-stride27, Phantom_30s_Run1-stride27.
+  Per-frame MBIR, then none, DCT 6, DCT 5.33 (stride 27), SOR p = 3, 6, 8, all scored from Gram matrices.
+- Checked on the Mac with synthetic data (period-6 motion plus an angle-locked artifact): periodic SOR keeps 0% of the
+  motion, shuffled6 SOR keeps 92.7% and removes 100% of the artifact, DCT 6 keeps 12.5%.
+- Smoke 19764574 passed (6 min 11 s): all checks pass, the measured scan loads with offset -1.338453 mm, SimRack-1 at
+  stride 27 matches the SimRack-1 ground truth exactly on frames 0 and 8, MBIR 19 to 24 s per frame.  Submitted on the
+  preemptible QOS: simulations 19765213 (array 0-3), MBIR 19765214 (0-3, aftercorr) and 19765215 (task 4, measured
+  scan), analysis 19765216.  MACE4D waits for the MBIR results (Ziyun).
+- Sparse view, discussed in the chat, nothing run: SOR needs an axis along which the object stays the same and the
+  view set changes.  Ziyun asked about a 3D test with 30 evenly spaced views over 360 degrees and 30 slices as columns.
+  Answer: the z-slices of one scan share one view set, so no sensor variable changes along that axis and P has nothing
+  to remove; 30 recons of one slice from rotated sets of 30 views give SOR = their mean = the FBP of all 900 views.
+  Proposed instead: sparse views per frame in 4D (SimRack-1 every 2nd and 4th view, strides 24 and 27).
+
 ### 2026-12-02 (SOR experiments: stride above 24 checked; stride 27 proposed)
 - Ziyun moved the stride-22 case of experiment 1 into experiment 2 (same frame cutting), and asked for a stride above
   24, such as 30.  Prediction as before (`predict_strides.py` in the session scratchpad), motion of period 6 frames.
