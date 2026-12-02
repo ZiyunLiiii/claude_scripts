@@ -45,6 +45,17 @@
 
 ## Log
 
+### 2026-12-02 (4D sparse-view test: SOR from all view angles)
+- Ziyun asked to use all view angles of a frame instead of the center angle.  sor4d_sparse_demo.py now also builds P
+  from c_t(m) = sum_j exp(i m phi_tj), m = 1 to 15 (all distinct columns at 30 angles per turn), centered, rank
+  tolerance 1e-8 ("SOR all angles"); the figures have a sixth column.
+- It removes 4 directions, center-angle SOR p = 3 removes 5: for 10 views 12 deg apart, C(m) = sin(60 m deg) / sin(6 m
+  deg) is zero for every m divisible by 3, so harmonic 3 (and its aliases at 6 frame angles) holds no artifact of a
+  linear reconstruction.  This explains why p = 2 and p = 3 gave the same result.
+- Results equal to SOR p = 3 at every speed: static 0.5837-0.5838, moving region 0.3841 / 0.4012 / 0.4171, motion kept
+  88.4 / 75.7 / 60.0% (x1 / x3 / x6).  With view sets that are turned copies of one set and repeat, the center angle
+  loses nothing.  The two differ only when view sets do not repeat or are not turned copies (proposed next).
+
 ### 2026-12-02 (4D sparse-view test: truth at the frame center time)
 - Ziyun: "the truth should not be blurry".  sor4d_sparse_demo.py now uses the phantom at the center time of each
   frame (sharp disk) as the truth; the window-mean numbers of the previous entry are replaced.  Figures overwritten.
