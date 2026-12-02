@@ -45,6 +45,31 @@
 
 ## Log
 
+### 2026-12-02 (SOR experiments 1 and 2: designs checked from the frame angles; nothing submitted)
+- Ziyun asked for two experiments.  (1) A simulation with motion of period 6 frames in 120 degree frames, DCT at
+  period 6 against SOR; Ziyun hopes that DCT removes the true motion and SOR does not.  (2) The measured phantom cut
+  with a frame stride that does not divide a turn, DCT against SOR.  Ziyun asked what settings are missing.
+- Prediction from the frame angles alone (`predict.py` in the session scratchpad; the DCT matrix copied from
+  prerelease `temporal_filter_matrix`, SOR as `gen_sor_filter_matrix`; angle error modeled with the 10-27 random-order
+  harmonic RMS and random phases).  Percent of the motion of period 6 frames removed / percent of the angle error
+  removed:
+  stride 24 (6 fpr), motion period 1.8 s (one turn): DCT 6 88 / 89, SOR p = 3 100 / 100.
+  shuffled6 arcs, motion 1.8 s: DCT 6 88 / 8.5, SOR p = 3 8.4 / 100.
+  stride 22 (6.55 fpr, 107 frames, 72 distinct angles), motion 1.65 s: DCT 6 88 / 1.6, DCT 6.545 2.8 / 62,
+  SOR p = 3 4.6 / 69, SOR p = 6 4.8 / 96.  Stride 23 (motion 1.725 s, 4% off the turn) leaves SOR removing 12-13%.
+- So the design as asked (stride 24) gives the opposite of the hope: a motion that repeats every turn is a function
+  of theta, and SOR removes all of it (proposition 4a).  The hope holds when the angles do not repeat every 6 frames:
+  shuffled arcs (concept) or a stride of 22 views with motion of period 6 frames (a real continuous scan).
+- `construct_time_frame_models(model, frames_per_rotation=144 / stride, frame_overlap_factor=48 / stride)` already
+  gives strides 23 and 22 with 48 views per frame (checked on a parallel model with 2400 views at -2.5 deg), and
+  MACE4DModel passes these floats through; the docstrings say int.  No new utility is needed.
+  `temporal_filter_matrix` accepts a float period.
+- Proposed (waiting for Ziyun): experiment 1 on SimRack-1 with the bar oscillating, 3 mm amplitude, in three
+  schedules (stride 24 with period 1.8 s as the control, shuffled6 arcs with 1.8 s, stride 22 with 1.65 s); per-frame
+  MBIR, then no filter, DCT 6, DCT at the true period, SOR p = 3 and 6.  Experiment 2: Phantom_30s_Run1 and the
+  SimRack-1 scan cut with stride 22 (SimRack-1 gives the ground truth), per-frame MBIR and the same filters.
+- Ziyun: everything in code and on Gautschi is in English (memory updated).
+
 ### 2026-12-02 (SOR: the theory stated as five propositions with proofs, in the chat; nothing run)
 - Ziyun asked for the proofs behind SOR.  Given in the chat for the filter applied to frame reconstructions,
   X_hat = X P, with K the number of distinct frame angles and d = rank(H B):
