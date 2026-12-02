@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-12-02 (SOR: prerelease merged into `sor` again, local only)
+- Ziyun asked me to merge the new `prerelease` into `sor`.  `upstream/prerelease` had moved from dfd0c2b to e98075b
+  (pull request #38, 2026-11-27, by Greg): three commits that change only `mbirtorch/triton_cone.py`,
+  `triton_multiaxis.py`, and `triton_parallel.py` (the parallel forward kernel retuned for Triton 3.9, relaxed
+  atomic adds).  No file is changed on both sides, and the merge had no conflict.
+- Merge commit fad23e3 on local `sor`, "Merge remote-tracking branch 'upstream/prerelease' into sor".  `sor` is
+  4 commits ahead of `origin/sor` (a315886) and 0 behind `prerelease`.  Not pushed.
+- `sor` still differs from `prerelease` in the same five files (198 lines added, 154 removed).
+- Checked: the merged files compile, `mbirtorch` imports, the three tests that run no reconstruction pass, and the
+  docs build with `-W` passes.  Not run: the tests that run reconstructions.  The Triton kernels need a CUDA GPU,
+  so nothing on the Mac runs the code that the merge brought in.
+- Pull request 32 was unchanged until then: open, draft, head a315886, no comments (checked 2026-11-27).
+
 ### 2026-12-01 (Dark streaks between the coils come from the limited angle)
 - Ziyun saw that 3D MBIR of one full turn has no dark streaks between the coils, while 120 deg frames do.  Test:
   3D MBIR (job 19716099) and FDK (19716741) at full resolution of 144 views / 360 deg, 48 views / 360 deg (every
