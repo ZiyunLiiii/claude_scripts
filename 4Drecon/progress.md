@@ -45,13 +45,16 @@
 
 ## Log
 
-### 2026-12-02 (SOR: prerelease merged into `sor` again, local only)
+### 2026-12-02 (SOR: prerelease merged into `sor` again, pushed as fad23e3)
 - Ziyun asked me to merge the new `prerelease` into `sor`.  `upstream/prerelease` had moved from dfd0c2b to e98075b
   (pull request #38, 2026-11-27, by Greg): three commits that change only `mbirtorch/triton_cone.py`,
   `triton_multiaxis.py`, and `triton_parallel.py` (the parallel forward kernel retuned for Triton 3.9, relaxed
   atomic adds).  No file is changed on both sides, and the merge had no conflict.
 - Merge commit fad23e3 on local `sor`, "Merge remote-tracking branch 'upstream/prerelease' into sor".  `sor` is
-  4 commits ahead of `origin/sor` (a315886) and 0 behind `prerelease`.  Not pushed.
+  4 commits ahead of `origin/sor` (a315886) and 0 behind `prerelease`.
+- Pushed on Ziyun's word (2026-12-02): `origin/sor` is fad23e3, so pull request 32 holds the merge.  I have not
+  seen the CI result of fad23e3.  The blueprint pages still cite a315886 and `prerelease` at dfd0c2b; the code
+  and the line numbers that they cite are unchanged by the merge.
 - `sor` still differs from `prerelease` in the same five files (198 lines added, 154 removed).
 - Checked: the merged files compile, `mbirtorch` imports, the three tests that run no reconstruction pass, and the
   docs build with `-W` passes.  Not run: the tests that run reconstructions.  The Triton kernels need a CUDA GPU,
