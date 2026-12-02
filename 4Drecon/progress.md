@@ -53,6 +53,11 @@
   the mean of the 6 partial FDKs, and the plain sum is 6 x the full FDK.  Both splits (6 contiguous 60 deg arcs, 6
   interleaved sets of every 6th view) match the full FDK to 1.4e-6 of its maximum (relative L2 2.8e-6, float32).  One
   part alone has relative L2 error 1.02 (arc) and 0.49 (sparse set).
+- Rerun at Ziyun's request: 60 views (views60/, grid 96) showed weak streaks, because the grid is small and the
+  window was set by the rim.  Rerun on a 256 x 256 grid (detector 16 x 256) with the gray window 0 to 0.4 and an
+  error panel (full FDK - phantom): grid256_views60/ (relative L2 error of the full FDK 0.337, streaks outside the
+  ellipse) and grid256_views30/ (0.592, streaks inside too).  The mean of the 6 parts still equals the full FDK
+  (largest difference 1.0e-6 of the maximum).  The script now takes --detector_rows, --detector_channels, --window_max.
 - Link to SOR: for a static object, SOR with enough harmonics keeps the mean over frames; for FDK that mean is the
   FDK of the union of the views.  MBIR is not linear, so this does not hold exactly for per-frame MBIR.
 
