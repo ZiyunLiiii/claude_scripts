@@ -45,6 +45,27 @@
 
 ## Log
 
+### 2026-12-02 (SOR: the theory stated as five propositions with proofs, in the chat; nothing run)
+- Ziyun asked for the proofs behind SOR.  Given in the chat for the filter applied to frame reconstructions,
+  X_hat = X P, with K the number of distinct frame angles and d = rank(H B):
+  (1) d = min(2p, K - 1), so p >= floor(K / 2) spans every function of the K angles (a trigonometric polynomial of
+  degree p has at most 2p zeros on the circle); it matches every rank on record (5, 11, 6, 16).
+  (2) For an angle-locked artifact in span(1, B), P a = mean(a) 1: SOR removes the part that changes with the angle
+  and keeps its time mean.
+  (3) The change to the true object is exactly ||Q^T s||^2.  For an isotropic random motion it is d / (T - 1) on
+  average; for angles linear in time it is a notch at the harmonics of the rotation, about 1/T cycles per frame wide.
+  Check on the 10-27 records: d = 5 in both, periodic damage 0.5% against shuffled 4.5% (predicted 5.1%); random
+  5.8% (6.1%); 199 frames 2.9% and 7.6% (3.0% and 8.1%).
+  (4) Motion inside span(Q) cannot be told from the artifact by any method that sees only X and theta, so the
+  assumption Greg asked for is necessary; among linear filters that remove all of span(Q), P alone has the least
+  average damage (||I - F||_F^2 = d + ||(I - F) P||_F^2).
+  (5) Parallel-beam FBP of a frame of width w: the artifact holds only even harmonics m = 2k, with amplitude
+  |sin(k w)| / (pi k), so its energy above p falls like 1/p.  The 10-27 random-order harmonics agree only in part:
+  m = 2 and 4 exceed m = 3 and 5, but m = 1 is large and m = 6 is not zero (cone beam or MBIR, not tested).  A frame
+  with tapered angular weights should need a smaller p (hypothesis).
+- Open, said in the chat: no proof for P inside the MACE4D loop (4DCT Theory Q3); the 09-28 linear-model check found
+  no equilibrium at the current placement.  Placement itself is decided and was not reopened.
+
 ### 2026-12-02 (SOR: next research directions and experiment designs proposed; nothing run)
 - Ziyun asked what to do next for SOR besides the paper that Charlie suggested.  Generalization stays inside 4D CT.
   The plan was given in the chat.  Nothing was run, and nothing was written outside this log.
