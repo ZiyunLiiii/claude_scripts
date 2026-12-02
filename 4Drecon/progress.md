@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-12-02 (SOR along the z-slices of one sparse scan: the fit takes the object, not the streaks)
+- Ziyun asked to try their first idea: one sparse scan, each z-slice as a column, SOR along the slices.  Mac test
+  `fdk_partial_sum/sor_slice_columns.py`, figure `slice_columns/slice_columns_views30.png`, 7 s: cone beam, 30 views
+  over 360 deg, FDK on 256 x 256 x 30, slice k given the angle of view k (12 k deg).
+- Share of the change along z that the fit takes, phantom / error, and the error of X P against the phantom (FDK
+  alone 0.563): p = 1 24% / 9%, 0.671; p = 2 38% / 21%, 0.709; p = 3 46% / 30%, 0.730; p = 6 66% / 54%, 0.772; p = 14
+  100% / 100%, 0.826.  SVD of the centered slices: the first r components hold phantom / error 20% / 4% (r = 1),
+  38% / 10% (r = 3), 58% / 17% (r = 10).  The fitted part looks like the phantom (ventricles, rim).
+- Reading: the slices share one view set, so the streaks follow the object of each slice and no sensor variable changes
+  along z.  Any filter along z takes the object first and makes the error worse.  In parallel beam X P would equal the
+  FBP of G P (one linear operator per slice; reasoning, not tested); in this thin cone beam grid the rays cross about
+  10 slices, and the difference was 17-29%.
+
 ### 2026-12-02 (4D sparse-view test on the Mac: SOR gives the static part the views of the whole scan)
 - `Slides/2026/1202/Claude outputs/sor4d_sparse_demo/` (sor4d_sparse_demo.py, figure), FDK only, 20 s on MPS.
   Shepp-Logan 256 x 256 x 16 plus a disk (radius 10, +0.2) moving 80 voxels along one axis over 8 turns; 30 views per
