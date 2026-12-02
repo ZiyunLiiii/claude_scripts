@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-12-02 (4D sparse-view test: truth at the frame center time)
+- Ziyun: "the truth should not be blurry".  sor4d_sparse_demo.py now uses the phantom at the center time of each
+  frame (sharp disk) as the truth; the window-mean numbers of the previous entry are replaced.  Figures overwritten.
+- Relative L2 error static / moving region, motion kept (frames 2-44):
+  x1: frame FDK 1.053 / 0.681, 89.4%; SOR p = 3 0.584 / 0.384, 88.4%; one-turn 0.577 / 0.373, 77.0%; all-views 0.576 / 0.426.
+  x3: frame FDK 1.053 / 0.693, 77.9%; SOR 0.584 / 0.401, 75.6%; one-turn 0.577 / 0.401, 44.4%; all-views 0.576 / 0.429.
+  x6: frame FDK 1.053 / 0.703, 60.0%; SOR 0.584 / 0.417, 60.0%; one-turn 0.577 / 0.429, 17.7%; all-views 0.575 / 0.431.
+- Reading: SOR keeps what the frame FDK holds at every speed; the moving-region error of the one-turn FDK ties SOR at
+  x3 and is 2.8% higher at x6; it keeps 77 -> 44 -> 18% of the motion.  Motion kept falls for every method with speed,
+  because a 120 deg frame spans 3.3 to 20 voxels of travel.
+- Open: the SOR motion test (exp 1, 2) led with the window-mean truth; its motion kept against the center truth needs
+  a rerun of analyze.py (asked Ziyun).
+
 ### 2026-12-02 (4D sparse-view test on the Mac: disk speed x1, x3, x6)
 - Ziyun noted that the one-turn FDK had a lower error than SOR and asked for faster motion.  sor4d_sparse_demo.py now
   takes --speed (the disk moves back and forth between columns 88 and 168 at 10 x speed voxels per turn) and uses the
