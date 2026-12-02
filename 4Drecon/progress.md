@@ -296,6 +296,17 @@
   so nothing on the Mac runs the code that the merge brought in.
 - Pull request 32 was unchanged until then: open, draft, head a315886, no comments (checked 2026-11-27).
 
+### 2026-12-02 (Tella_15cP: the first turn is still, checked on the measured sinogram; per-frame IPMR submitted)
+- Ziyun asked how we know views 0-143 are still.  turn_difference.py (login node, 10 min 45 s, 3.9 GB) compares view
+  v with view v + 144 (same angle, one turn later).  RESULT: at the noise floor up to later view ~245, so views 0 to
+  ~245 are still; ~3 x floor from view 246 (rows 100-240 and 560-700), ~12 x floor from view 290 (the spring end
+  runs from row 330 to 590 by view 1220); back near the floor after ~1430.  Frames 0-8 fully still, small change in
+  frames 9-10, the jump in frame 11.  `Slides/2026/1202/Claude outputs/still_check/`.
+- Ziyun: to see what IPMR does, compare per-frame MBIR with per-frame IPMR.  per_frame_ipmr.py: frames 0-23, full res,
+  48 views each, MBIR and 3D recon_plastic_metal (3 passes, 15 its, stop 0, seed 0, 10-17 code copy as the 3D run),
+  each frame its own Otsu thresholds and theta.  Array job 19778007 (3 x 8 frames, 1 H100 each, preemptible, 45 min).
+  Code `~/PycharmProjects/scripts/2026/1202/per_frame_ipmr/`, output `~/Desktop/data/output/2026/1202/per_frame_ipmr/`.
+
 ### 2026-12-02 (3D MBIR vs 3D IPMR on the still first turn, figures)
 - Ziyun asked for the still 360 deg MBIR vs IPMR (job 19710042, views 0-143, full res, IPMR 3 passes).  y-z x = 130
   and axial z = 200 with the difference, `Slides/2026/1202/Claude outputs/still3d_mbir_vs_ipmr/`.  IPMR fills the
