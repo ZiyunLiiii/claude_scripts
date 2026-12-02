@@ -45,6 +45,21 @@
 
 ## Log
 
+### 2026-12-02 (4D sparse-view test on the Mac: disk speed x1, x3, x6)
+- Ziyun noted that the one-turn FDK had a lower error than SOR and asked for faster motion.  sor4d_sparse_demo.py now
+  takes --speed (the disk moves back and forth between columns 88 and 168 at 10 x speed voxels per turn) and uses the
+  mean of the phantom over the views of a frame as its truth (the first run used the disk at the frame's mean
+  position; the x1 numbers below replace it).  Figures sor4d_sparse_demo_speed{1,3,6}.png.
+- Relative L2 error static / moving region, motion kept (frames 2-44):
+  x1 (3.3 voxels per frame): frame FDK 1.053 / 0.687, 93.3%; SOR p = 3 0.584 / 0.387, 92.3%; one-turn 0.577 /
+  0.374, 81.3%; all-views 0.576 / 0.425, 0%.
+  x3 (10 per frame): SOR 0.584 / 0.396, 91.0%; one-turn 0.577 / 0.390, 56.2%; all-views 0.576 / 0.417, 0%.
+  x6 (20 per frame): SOR 0.584 / 0.4035, 93.4%; one-turn 0.577 / 0.4042, 32.5%; all-views 0.576 / 0.406, 0%.
+- Reading: the L2 errors of SOR, one-turn and all-views FDK sit at the same 30-angle sparse-view floor at every speed
+  (one-turn 1.2% lower in the static region); the moving-region error barely sees the motion (all-views FDK, with no
+  motion, scores 0.41-0.43), and one-turn reaches SOR only at x6.  Motion kept separates them: SOR keeps 91-93% (as the
+  frame FDK) at every speed, one-turn 81 -> 56 -> 33%.
+
 ### 2026-12-02 (SOR along the z-slices of one sparse scan: the fit takes the object, not the streaks)
 - Ziyun asked to try their first idea: one sparse scan, each z-slice as a column, SOR along the slices.  Mac test
   `fdk_partial_sum/sor_slice_columns.py`, figure `slice_columns/slice_columns_views30.png`, 7 s: cone beam, 30 views
