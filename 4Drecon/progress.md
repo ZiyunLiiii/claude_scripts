@@ -296,6 +296,15 @@
   so nothing on the Mac runs the code that the merge brought in.
 - Pull request 32 was unchanged until then: open, draft, head a315886, no comments (checked 2026-11-27).
 
+### 2026-12-02 (4D BHC: full-res 4D metal mask in the 4D viewer)
+- Ziyun asked to see the segmented 4D metal mask.  The runs do not save masks; make_mask4d.py segments the full-res
+  base (`1201/bhc4d_fullres/base`) one frame at a time (summed histogram, same Otsu code; equal to
+  segment_plastic_metal_4d on the ds2 base, every voxel), 1 min 11 s, 1.7 GB on a login node.  Thresholds plastic
+  0.01095, metal 0.08539.  Metal voxels per frame: ~236k still (frames 0-9), 145k-190k moving (11-23).
+- Output `~/Desktop/data/output/2026/1202/mask4d_fullres/` (labels.npy int8 0/1/2, recon_f16, metal_f16, thresholds.json);
+  viewer serve_mask4d.sh on login03, port 8988, opened in the browser pane.  README and scripts
+  `Slides/2026/1202/Claude outputs/mask4d_fullres/`.
+
 ### 2026-12-02 (Spring ghost in still frames of 4D MACE comes from the DCT filter)
 - Ziyun saw the spring in still frames of the deck's 4D MACE GIF, where the spring goes later, and asked if the
   earlier 4D MACE did this too.  Compared frame 2, y-z at x = 130: per-frame MBIR, 10-06 4D MACE without and with
