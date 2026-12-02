@@ -45,6 +45,17 @@
 
 ## Log
 
+### 2026-12-02 (FDK of parts of a scan add up to the full FDK, Shepp-Logan on the Mac)
+- Ziyun asked to reproduce on the Mac that partial-angle FDKs add up to the full FDK.  Script and figure:
+  `Slides/2026/1202/Claude outputs/fdk_partial_sum/` (fdk_partial_sum.py, fdk_partial_sum.png); mbirtorch on MPS,
+  11 s.  Cone beam, magnification 2, 120 views over 360 deg, detector 48 x 96, grid 96 x 96 x 48, 3D Shepp-Logan.
+- mbirtorch scales each view by pi / (views of the model), so the full FDK is sum_k (n_k / N) FDK_k: with 6 equal parts
+  the mean of the 6 partial FDKs, and the plain sum is 6 x the full FDK.  Both splits (6 contiguous 60 deg arcs, 6
+  interleaved sets of every 6th view) match the full FDK to 1.4e-6 of its maximum (relative L2 2.8e-6, float32).  One
+  part alone has relative L2 error 1.02 (arc) and 0.49 (sparse set).
+- Link to SOR: for a static object, SOR with enough harmonics keeps the mean over frames; for FDK that mean is the
+  FDK of the union of the views.  MBIR is not linear, so this does not hold exactly for per-frame MBIR.
+
 ### 2026-12-02 (SOR motion test, experiments 1 and 2: results)
 - All jobs completed (simulations 1-5 min, MBIR 13-15 min on 2 H100, analysis 19 s).  README section "Results" and
   results/results.{md,json} in `Slides/2026/1202/Claude outputs/sor_motion/`; filtered slices (2.1 GB) on Gautschi.
