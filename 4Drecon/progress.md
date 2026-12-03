@@ -45,6 +45,23 @@
 
 ## Log
 
+### 2026-12-02 (SOR golden-sampling test: scan defined by Ziyun, drawn, submitted)
+- Ziyun's scan (after two corrections): the table turns in one direction as before, the 144 views of each turn sit at
+  the golden-mean angles frac(k / phi) x 360 deg in turning order, every turn repeats them, and the 4D frames are cut
+  as before (48 views every 24 views).  Purpose: show that SOR removes this jitter, not a better 4D.  The earlier
+  readings (golden view order, every frame full circle) are not what Ziyun meant; their predictions moved to
+  `sor_golden/predictions_frame_order_designs/`.
+- Scan facts (numpy): steps 1.809 and 2.927 deg (55 short, 89 long, ratio phi, Fibonacci pattern), at most 0.555 deg
+  from the even grid; exposure 1.809 deg per view at constant speed; frames are 117.45 deg arcs; 6 distinct sensor
+  angles, -60 deg apart to within 0.03 deg, repeating every 6 frames.  So SOR p = 3 spans every function of the 6
+  frames and should remove all repeating static error; DCT 6 targets the same period, so this test does not separate
+  SOR from DCT (a stride-27 re-cut of the same scan would).  construct_time_frame_models would cut 41-view frames here.
+- Figure `sor_golden/figures/golden_sampling_views_circle.png` (one turn on a circle vs SimRack-1, frames 0 and 1, the
+  step pattern), sent to Ziyun.  Scripts `sor_golden/scripts/` (golden_schedule.py, make_golden_scan.py, job files),
+  copied to Gautschi `~/PycharmProjects/scripts/2026/1202/sor_golden/`.
+- Submitted on Gautschi ai, preemptible: smoke 19794189, simulation 19794190, per-frame MBIR 19794191 (2 GPUs),
+  analysis 19794192, chained with afterok; output `~/Desktop/data/output/2026/1202/sor_golden/`.
+
 ### 2026-12-02 (Tella_15cP: MACE4D with the SOR filter as a baseline, submitted)
 - Ziyun asked for a 4D MACE baseline with SOR on Tella_15cP.  Same as the DCT base of the 12-01 full-resolution
   4D BHC test (first 24 frames, 48 views, stride 24, full resolution, driver MACE settings, 10 iterations, stop 0,
