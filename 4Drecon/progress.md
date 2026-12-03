@@ -45,6 +45,23 @@
 
 ## Log
 
+### 2026-12-02 (SOR golden-angle test: designed; nothing run)
+- Ziyun asked for a golden-angle scan of simulated data, dejittered by DCT and by SOR.  Design and predictions:
+  `Slides/2026/1202/Claude outputs/sor_golden/README.md`; numbers from `scripts/predict_golden.py` (numpy, < 1 s).
+- Design: SimRack-1 with only the view angles changed (-137.508 deg per view, the 2.5 deg blur of a view kept), 99
+  frames of 48 views every 24 views; control SimRack-1-stride24, reconstructed again with fad23e3; per-frame MBIR;
+  filters none, DCT 6, SOR p = 3, 6, 8, and SOR at harmonics 34, 55, 89, 144, 233; scores against the center-time
+  truth: all-voxel NRMSE, flicker removed (temporal variance of the static region), angle error at harmonics 1-8,
+  damage, temporal spectrum, GIFs.  About 40 GPU-minutes on Gautschi.
+- Predictions: |c(m)| of a golden 48-view frame is 0.019 and 0.027 at m = 1 and 2 (arc 0.827 and 0.414) and largest at
+  Fibonacci m (0.46 at 34 to 0.995 at 377), which fold to 0.316 down to 0.029 cycles per frame.  Golden frames turn by
+  299.81 deg per frame, so harmonic 1 sits at 0.1672 cycles per frame and harmonic 6 at 0.0031 (a slow trend):
+  SOR p >= 6 should take slow rack motion, and a bar with a period of 6 frames cannot be kept (left out).
+- Checked: the circular-mean frame angle of `_get_frame_center_angles` follows the turn of the golden view set
+  (constant offset 0.150 rad, spread 2e-12 rad).  `construct_time_frame_models` and MACE4DModel cut frames from the
+  median angle step (137.5 deg here), so MACE4D on a golden scan needs frames given by view count.
+- Waiting for Ziyun's go-ahead.
+
 ### 2026-12-02 (Lilly SOW 2026-2027 draft v2 read against the progress; nothing run)
 - Ziyun asked what to do now, given `Lilly/2026-2027-Lilly-SOW-draft-v2.pdf` (period 10/1/2026 to 9/30/2027).  Five
   tasks: (1) sensor orthogonalization, "based on generative AI methods for sampling from the posterior"; (2)
