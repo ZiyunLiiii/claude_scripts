@@ -341,6 +341,11 @@
   need 4 GPUs.  Preemptible 19787204 (1 H100, 20 min): frame 13 (the deck slide), frame 2, frame 2 with beta = 0.
   19787006 cancelled; burst 19787229 (2 H100, frames 0-12 and 13-23, skips frames done, 56 min).  Ziyun plans to
   replace deck slide 5 (4D MACE vs 4D MACE + IPMR, frame 13) with per-frame MBIR vs per-frame IPMR.
+- 19787204 done (8 min 18 s).  Deck copy with slide 5 replaced (frame 13, per-frame MBIR over per-frame IPMR, labels
+  3.0 in wide, Ziyun's arrows kept): `Slides/2026/1202/Claude outputs/per_frame_ipmr/Ziyun_26_1203_slide5_per_frame.pptx`
+  (the deck had a lock file).  Per-frame IPMR of frame 13 fades the plastic walls and the rod and raises the air.
+  Beta = 0 on frame 2: plastic within ~0.002 of beta = 0.002, but metal unstable (max 2.83 vs 0.53, MBIR 0.35;
+  a thin bright line in the spring at z ~150).
   Code `~/PycharmProjects/scripts/2026/1202/per_frame_ipmr/`,
   output `~/Desktop/data/output/2026/1202/per_frame_ipmr/`.
 

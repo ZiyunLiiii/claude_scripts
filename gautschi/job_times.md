@@ -61,6 +61,7 @@ All jobs on ai use H100 GPUs.  "Frames" are frames of 48 views (120 degrees), as
 | 3D MBIR and 3D IPMR (3 passes) of one turn, full resolution, preemptible | Tella_15cP views 0-143, 260 x 260 x 728, 15 iterations each | 1 GPU | 3.9 min | 19710042 | 10 min |
 | 3D MBIR of three view sets (144, 48, 48 views), full resolution, preemptible | Tella_15cP, 260 x 260 x 728, 15 iterations each | 1 GPU | 2.2 min | 19716099 | 10 min |
 | 3D FDK of three view sets, full resolution, preemptible | Tella_15cP, 260 x 260 x 728 | 1 GPU | 0.5 min | 19716741 | 10 min |
+| Per-frame MBIR and per-frame 3D IPMR (3 passes), full resolution, preemptible | Tella_15cP 120 deg frames of 48 views, 260 x 260 x 728, 15 iterations each; 2 frames + 1 IPMR alone | 1 GPU | 8.3 min (2.6 min per frame: MBIR 45-60 s, IPMR 110-115 s) | 19787204 | 20 min |
 | Smoke test of MACE4DModel.recon_plastic_metal | Tella_15cP downsampled 4, 6 frames, 1 iteration per pass | 1 GPU | 1.4 min | 19662472 | 10 min |
 | 4D BHC metrics (bhc4d_metrics.py, 5 arms) | 24 frames, 130 x 130 x 364 | 1 GPU | 0.9 min | 19662474 | 10 min |
 | Static phantom jitter test | MBIR or MACE4D of 60 deg frames | 1 GPU | 3 to 4 min | 16884364-6 | 10 min |
