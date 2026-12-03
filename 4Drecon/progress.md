@@ -45,6 +45,21 @@
 
 ## Log
 
+### 2026-12-03 (VRT prior test: results on the 60 degree frames)
+- Ziyun asked to use the 60 degree frames so that the test compares with earlier results.  Job 19808969 (99 frame
+  arcs data) was cancelled before it started.  Job 19808977 ran on the SimRack-1 60 degree per-frame MBIR
+  (`output/2026/1027/sor_random_angle/arc60/periodic/mbir.npy`, 199 frames) and the truth of
+  `SimRack-1-frames-periodic-fpr12-arc60`: one H100, 8.5 min, COMPLETED.  Setup: VRT commit ed9498a, torchvision
+  0.29.1+cu130 in `~/venvs/vrt`.  Results copied to `Slides/2026/1203/Claude outputs/vrt_prior_test/results/`.
+- Added Gaussian noise (NRMSE over 4 z planes): with VRT given sqrt(3) times the added level, -93% to -95% on the
+  truth and -63% to -87% on the MBIR; with the level x 1 only -45% to -65%.  The gray copy needs the sqrt(3) factor.
+- The MBIR itself against the truth: 0.3620 before, 0.3530 to 0.3565 after (-1.5% to -2.5%).  The MACE4D estimator
+  gives the MBIR a level of 48.2 (0-255 scale).  VRT removes the fine noise and keeps the 60 degree shape errors and
+  the jitter sawtooth.  One denoising pass, not a MACE4D run.
+- Time: 37.5 ms per 130 x 130 frame on one H100 (peak 20.4 GB), so about 136 min for the three denoisers of one
+  MACE4D iteration on the whole volume.  The qGGMRF denoisers took 32.8 s per iteration on 24 frames on one A100
+  (arc60 smoke), about 4.5 min for 199 frames: VRT is about 30 times slower.
+
 ### 2026-12-03 (VRT prior test: scripts written and copied to Gautschi; nothing run)
 - Ziyun asked for the test proposed in the VRT reading: VRT model 008 on XY-t videos of SimRack-1, scored by NRMSE
   before and after, and timed.  Folder: `Lilly/4DCT/Slides/2026/1203/Claude outputs/vrt_prior_test/` (README,
