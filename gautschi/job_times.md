@@ -59,6 +59,9 @@ All jobs on ai use H100 GPUs.  "Frames" are frames of 48 views (120 degrees), as
 | 4D BHC metrics, full resolution | 24 frames, 260 x 260 x 728, 3 arms | 2 GPUs | 3.3 min | 19706384 | 10 min |
 | MACE4D in 60 deg frames from FDK, preemptible | Tella_15cP downsampled 2, 49 frames of 24 views, 10 iterations | 1 GPU | 9.8 min (the 120 deg base of the same views: 5.1 min) | 19707466 | 20 min |
 | MACE4D in 60 deg frames from FDK, full resolution, preemptible | Tella_15cP not downsampled, 49 frames of 24 views, 10 iterations | 2 GPUs | 13.1 min | 19710041 | 25 min |
+| Simulation of a SimRack scan with uneven view angles (golden sampling), preemptible | 2400 views x 5 sub-angles, 99 frames of ground truth | 1 GPU | 2.5 min | 19794190 | 10 min |
+| Per-frame MBIR, SimRack-1 size, preemptible | 99 frames of 48 views, 15 iterations | 2 GPUs | 15.1 min | 19794191 | 30 min |
+| Filter scoring from Gram matrices and slice export, preemptible | 99 frames, one dataset | 1 GPU | 0.6 min | 19794192 | 10 min |
 | 3D MBIR and 3D IPMR (3 passes) of one turn, full resolution, preemptible | Tella_15cP views 0-143, 260 x 260 x 728, 15 iterations each | 1 GPU | 3.9 min | 19710042 | 10 min |
 | 3D MBIR of three view sets (144, 48, 48 views), full resolution, preemptible | Tella_15cP, 260 x 260 x 728, 15 iterations each | 1 GPU | 2.2 min | 19716099 | 10 min |
 | 3D FDK of three view sets, full resolution, preemptible | Tella_15cP, 260 x 260 x 728 | 1 GPU | 0.5 min | 19716741 | 10 min |

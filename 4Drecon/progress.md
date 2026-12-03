@@ -45,6 +45,17 @@
 
 ## Log
 
+### 2026-12-03 (SOR golden-sampling test: results)
+- Jobs 19794189-92 completed (simulation 2.5 min, per-frame MBIR 15.1 min on 2 H100, analysis 0.6 min); data checks
+  passed (reprojection residual 5.8-6.2% against 9.7-10.2% with the offset moved one channel).  README section
+  "Results" in `Slides/2026/1202/Claude outputs/sor_golden/`; GIF and figure in its figures/ (sent to Ziyun).
+- All-voxel NRMSE (center truth): none 0.3316, DCT 6 0.2361 (-28.8%), SOR p = 3 0.2244 (-32.3%); static angle error
+  removed 98.4% and 100%; damage 1.2% and 0.5%.  p = 6, 8 equal p = 3 (5 directions), as predicted.  Static error
+  before the filter at harmonics 1-3: RMS 13.5, 20.4, 5.7e-4.
+- DCT and SOR differ mainly at the scan ends: frames 20-78 DCT 0.2274 vs SOR 0.2241; the 40 end frames 0.2490 vs 0.2250.
+  The static voxel keeps a non-repeating variation after SOR (noise and streaks of the moving rack).
+- No evenly sampled control with the same code; the stride-27 re-cut that would separate SOR from DCT is offered, not run.
+
 ### 2026-12-02 (SOR golden-sampling test: scan defined by Ziyun, drawn, submitted)
 - Ziyun's scan (after two corrections): the table turns in one direction as before, the 144 views of each turn sit at
   the golden-mean angles frac(k / phi) x 360 deg in turning order, every turn repeats them, and the 4D frames are cut
