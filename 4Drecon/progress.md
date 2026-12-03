@@ -45,6 +45,21 @@
 
 ## Log
 
+### 2026-12-03 (Learned priors in MACE4D: Charlie's frame argument; VRT read; nothing run)
+- Charlie: with a good enough prior, more frames cannot make the recon worse, because 2N frames
+  contain N frames as the special case of each frame replicated (same data fit).  Coarse binning is
+  the fine model plus a hard "equal within the bin" prior.  Ideal is one frame per view, limited by
+  computation.  Conclusion: the loss with more frames is the prior's fault, and the temporal part
+  of the prior is what matters.
+- Direction (Ziyun): keep the MACE framework and try better priors such as neural networks.
+- The plug-in point is `MACE4DModel._stack_denoiser_factory`: each `HyperplaneAgent` passes a stack
+  of shape (hyperplanes, frames, d1, d2), which is a batch of one-channel videos along t in all
+  three orientations (XY-t, YZ-t, XZ-t), plus the global sigma.
+- VRT (github.com/JingyunLiang/VRT), model 008_VRT_videodenoising_DAVIS: non-blind (noise-level map
+  channel), sigma 0-50 on a 0-255 scale, RGB only, 6-frame clips, temporal tiles 12 with overlap 2,
+  SpyNet flow + deformable conv (torchvision, no custom CUDA), trained on DAVIS natural video,
+  CC-BY-NC license, no runtime numbers in the README; RVRT is the lighter follow-up.
+
 ### 2026-12-03 (SOR golden-sampling test: results)
 - Jobs 19794189-92 completed (simulation 2.5 min, per-frame MBIR 15.1 min on 2 H100, analysis 0.6 min); data checks
   passed (reprojection residual 5.8-6.2% against 9.7-10.2% with the offset moved one channel).  README section
