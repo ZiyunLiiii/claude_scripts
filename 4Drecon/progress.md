@@ -45,6 +45,23 @@
 
 ## Log
 
+### 2026-12-02 (SOR golden-angle test: redesigned as a proof that SOR removes the golden-frame error; nothing run)
+- Ziyun: the golden-angle scan is not meant to make 4D better; it is meant to show that SOR removes this kind of
+  jitter.  README rewritten (`Slides/2026/1202/Claude outputs/sor_golden/`); predictions in its scripts/ (numpy, < 1 s
+  each).
+- Why SOR applies: frames of consecutive golden views are turned copies of frame 0, so for a static object and a linear
+  reconstruction the frame error is a function of the turn theta_t alone; theta_t never repeats, so DCT has no period.
+- The error is not at harmonics 1-8 (|c(m)| <= 0.10) but at the Fibonacci harmonics (0.46 at 34 to 0.995 at 377), so
+  `sor_order` p = 3-8 is not enough; the main filter is SOR at harmonics 1-8 and 34, 55, 89, 144, built from a
+  harmonic set in the analysis.
+- Stride 25 (95 frames) instead of 24: at 24 the frames turn 299.81 deg, so DCT 6 hits harmonics 1-3 by coincidence
+  and harmonic 6 folds to 0.0031 cycles per frame (SOR p >= 6 changes 85-94% of a slow step).  At 25 (turn 162.31 deg)
+  no harmonic 1-8 folds near 0.
+- Linear-model predictions (three guesses of G_m): DCT 6 removes 6-8% of the error; SOR p = 3 1-31%; main filter
+  65-90% with 0.7% of a slow step changed.  Proof criteria: spectrum peaks of the static region at the predicted
+  frame frequencies, most flicker removed by SOR, little by DCT 6, no ghost.
+- One dataset (SimRack-1-golden), about 25 GPU-minutes on Gautschi.  Waiting for Ziyun's go-ahead.
+
 ### 2026-12-02 (SOR golden-angle test: designed; nothing run)
 - Ziyun asked for a golden-angle scan of simulated data, dejittered by DCT and by SOR.  Design and predictions:
   `Slides/2026/1202/Claude outputs/sor_golden/README.md`; numbers from `scripts/predict_golden.py` (numpy, < 1 s).
