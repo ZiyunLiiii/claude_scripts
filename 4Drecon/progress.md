@@ -304,8 +304,12 @@
   frames 9-10, the jump in frame 11.  `Slides/2026/1202/Claude outputs/still_check/`.
 - Ziyun: to see what IPMR does, compare per-frame MBIR with per-frame IPMR.  per_frame_ipmr.py: frames 0-23, full res,
   48 views each, MBIR and 3D recon_plastic_metal (3 passes, 15 its, stop 0, seed 0, 10-17 code copy as the 3D run),
-  each frame its own Otsu thresholds and theta.  Array job 19778007 (3 x 8 frames, 1 H100 each, preemptible, 45 min).
-  Code `~/PycharmProjects/scripts/2026/1202/per_frame_ipmr/`, output `~/Desktop/data/output/2026/1202/per_frame_ipmr/`.
+  each frame its own Otsu thresholds and theta.  Array job 19778007 (preemptible) failed at once: the 10-17 copy
+  exports construct_time_frame_models only from mbirtorch.utilities.  Ziyun: use burst, and try one frame with
+  beta = 0 (ridge regularization of the theta fit; default 0.002).  Resubmitted as burst job 19787006 (4 H100, one
+  process each: frames 0-7, 8-15, 16-23, and frame 2 IPMR with beta = 0 in ipmr_beta0/; 45 min); it waited on
+  MaxJobsPerAccount (one running burst job per account).  Code `~/PycharmProjects/scripts/2026/1202/per_frame_ipmr/`,
+  output `~/Desktop/data/output/2026/1202/per_frame_ipmr/`.
 
 ### 2026-12-02 (3D MBIR vs 3D IPMR on the still first turn, figures)
 - Ziyun asked for the still 360 deg MBIR vs IPMR (job 19710042, views 0-143, full res, IPMR 3 passes).  y-z x = 130
