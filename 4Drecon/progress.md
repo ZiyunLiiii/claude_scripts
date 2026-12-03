@@ -45,6 +45,19 @@
 
 ## Log
 
+### 2026-12-03 (FastDVDnet as a MACE4D prior: same test as VRT)
+- Ziyun asked to try FastDVDnet (github.com/m-tassano/fastdvdnet, MIT, commit c8fdf61, weights model.pth in the repo)
+  as a faster option.  The test script is now `scripts/video_denoise_test.py --model vrt|fastdvdnet` with
+  `video_test.sbatch <model>`; the VRT path gives identical scores (stand-in check).  FastDVDnet runs in `~/venvs/vrt`
+  (its model code needs only torch); setup_fastdvdnet.sh clones it into `vrt_prior_test/code/fastdvdnet`.
+- Job 19810961 (one H100, 42 s, COMPLETED), same 60 degree data and cases.  Results in
+  `Slides/2026/1203/Claude outputs/vrt_prior_test/results_fastdvdnet/`, comparison table in the README.
+- Scores almost equal to VRT: truth + noise -91% to -94% (level x sqrt(3)), MBIR + noise -68% to -88%; the MBIR
+  itself 0.3620 to 0.3550 (-1.9%); the 60 degree shape errors and the jitter sawtooth stay.
+- 1.05 ms per 130 x 130 frame (36 times faster than VRT, peak 1.3 GB), about 3.8 min per MACE4D iteration on the
+  whole volume, against about 4.5 min for qGGMRF.  Fast enough for the MACE4D loop; the pretrained weights do not
+  remove the limited angle error.
+
 ### 2026-12-03 (VRT prior test: results on the 60 degree frames)
 - Ziyun asked to use the 60 degree frames so that the test compares with earlier results.  Job 19808969 (99 frame
   arcs data) was cancelled before it started.  Job 19808977 ran on the SimRack-1 60 degree per-frame MBIR
