@@ -45,6 +45,16 @@
 
 ## Log
 
+### 2026-12-02 (Tella_15cP: MACE4D with the SOR filter as a baseline, submitted)
+- Ziyun asked for a 4D MACE baseline with SOR on Tella_15cP.  Same as the DCT base of the 12-01 full-resolution
+  4D BHC test (first 24 frames, 48 views, stride 24, full resolution, driver MACE settings, 10 iterations, stop 0,
+  seed 0), with SOR order 3 (6 distinct centers, so every function of the frame angle) from the `sor` archive
+  fad23e3 in place of the DCT filter of the 4dbhc copy.  Output has the BHC base layout, so 4D BHC passes can
+  start from it.
+- Job 19794116 (ai, preemptible, 2 H100, 20 min limit).  Code `~/PycharmProjects/scripts/2026/1202/mace4d_sor_tella/`,
+  output `~/Desktop/data/output/2026/1202/mace4d_sor_tella/base/`, local README and scripts
+  `Slides/2026/1202/Claude outputs/mace4d_sor_tella/`.
+
 ### 2026-12-02 (SOR golden-angle test: redesigned as a proof that SOR removes the golden-frame error; nothing run)
 - Ziyun: the golden-angle scan is not meant to make 4D better; it is meant to show that SOR removes this kind of
   jitter.  README rewritten (`Slides/2026/1202/Claude outputs/sor_golden/`); predictions in its scripts/ (numpy, < 1 s
