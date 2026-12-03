@@ -308,7 +308,11 @@
   exports construct_time_frame_models only from mbirtorch.utilities.  Ziyun: use burst, and try one frame with
   beta = 0 (ridge regularization of the theta fit; default 0.002).  Resubmitted as burst job 19787006 (4 H100, one
   process each: frames 0-7, 8-15, 16-23, and frame 2 IPMR with beta = 0 in ipmr_beta0/; 45 min); it waited on
-  MaxJobsPerAccount (one running burst job per account).  Code `~/PycharmProjects/scripts/2026/1202/per_frame_ipmr/`,
+  MaxJobsPerAccount (one running burst job per account).  Ziyun: fewer frames with preemptible, and burst does not
+  need 4 GPUs.  Preemptible 19787204 (1 H100, 20 min): frame 13 (the deck slide), frame 2, frame 2 with beta = 0.
+  19787006 cancelled; burst 19787229 (2 H100, frames 0-12 and 13-23, skips frames done, 56 min).  Ziyun plans to
+  replace deck slide 5 (4D MACE vs 4D MACE + IPMR, frame 13) with per-frame MBIR vs per-frame IPMR.
+  Code `~/PycharmProjects/scripts/2026/1202/per_frame_ipmr/`,
   output `~/Desktop/data/output/2026/1202/per_frame_ipmr/`.
 
 ### 2026-12-02 (3D MBIR vs 3D IPMR on the still first turn, figures)
