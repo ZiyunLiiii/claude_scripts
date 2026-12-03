@@ -346,6 +346,8 @@
   (the deck had a lock file).  Per-frame IPMR of frame 13 fades the plastic walls and the rod and raises the air.
   Beta = 0 on frame 2: plastic within ~0.002 of beta = 0.002, but metal unstable (max 2.83 vs 0.53, MBIR 0.35;
   a thin bright line in the spring at z ~150).
+- Burst 19787229 done (2 H100, 25 min): all 24 frames.  GIF `per_frame_ipmr/media/per_frame_mbir_ipmr_yz.gif` (deck
+  style, 6 fps).  In moving frames per-frame IPMR fades the plastic and grays the air inside the housing.
   Code `~/PycharmProjects/scripts/2026/1202/per_frame_ipmr/`,
   output `~/Desktop/data/output/2026/1202/per_frame_ipmr/`.
 
