@@ -71,6 +71,8 @@
 - Job 19794116 (ai, preemptible, 2 H100, 20 min limit).  Code `~/PycharmProjects/scripts/2026/1202/mace4d_sor_tella/`,
   output `~/Desktop/data/output/2026/1202/mace4d_sor_tella/base/`, local README and scripts
   `Slides/2026/1202/Claude outputs/mace4d_sor_tella/`.
+- RESULT: completed in 6 min 53 s; the filter removed harmonics 1 to 3 (5 of 24 modes); change 1.71% at
+  iteration 10; base/ is 8.9 GB.  Not yet compared with the DCT base.
 
 ### 2026-12-02 (SOR golden-angle test: redesigned as a proof that SOR removes the golden-frame error; nothing run)
 - Ziyun: the golden-angle scan is not meant to make 4D better; it is meant to show that SOR removes this kind of

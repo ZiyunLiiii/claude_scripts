@@ -55,6 +55,7 @@ All jobs on ai use H100 GPUs.  "Frames" are frames of 48 views (120 degrees), as
 | 4D BHC, blend with theta per frame, one pass (preemptible QOS) | Tella_15cP downsampled 2, 24 frames | 1 GPU | 5.3 to 5.6 min (correction 15 s) | 19662473, 19663174-5 | 15 min |
 | 4D BHC control pass (MACE4D from the previous pass, no correction, preemptible QOS) | Tella_15cP downsampled 2, 24 frames | 1 GPU | 4.9 min | 19663176 | 15 min |
 | MACE4D or 4D BHC run, full resolution, preemptible | Tella_15cP not downsampled, 24 frames, 10 iterations | 2 GPUs | 7.5 min (correction 42 s) | 19706381-3 | 20 min |
+| MACE4D with SOR p = 3, full resolution, preemptible | Tella_15cP not downsampled, 24 frames, 10 iterations | 2 GPUs | 6.9 min | 19794116 | 20 min |
 | 4D BHC metrics, full resolution | 24 frames, 260 x 260 x 728, 3 arms | 2 GPUs | 3.3 min | 19706384 | 10 min |
 | MACE4D in 60 deg frames from FDK, preemptible | Tella_15cP downsampled 2, 49 frames of 24 views, 10 iterations | 1 GPU | 9.8 min (the 120 deg base of the same views: 5.1 min) | 19707466 | 20 min |
 | MACE4D in 60 deg frames from FDK, full resolution, preemptible | Tella_15cP not downsampled, 49 frames of 24 views, 10 iterations | 2 GPUs | 13.1 min | 19710041 | 25 min |
