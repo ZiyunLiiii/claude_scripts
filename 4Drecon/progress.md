@@ -45,6 +45,20 @@
 
 ## Log
 
+### 2026-12-03 (VRT prior test: scripts written and copied to Gautschi; nothing run)
+- Ziyun asked for the test proposed in the VRT reading: VRT model 008 on XY-t videos of SimRack-1, scored by NRMSE
+  before and after, and timed.  Folder: `Lilly/4DCT/Slides/2026/1203/Claude outputs/vrt_prior_test/` (README,
+  scripts).  Gautschi scripts: `~/PycharmProjects/scripts/2026/1203/vrt_prior_test/`; output
+  `~/Desktop/data/output/2026/1203/vrt_prior_test/`.
+- Data: per-frame MBIR `output/2026/1027/sor_random_angle/periodic/mbir.npy` and the truth of
+  `SimRack-1-arcs-periodic`, (99, 130, 130, 364); 4 z planes spread over the material planes.
+- Cases: added Gaussian noise 10, 25, 50 (0-255 scale) on the MBIR and on the truth, VRT level x 1 and x sqrt(3)
+  (gray copied to RGB gives the same noise in every channel); the MBIR as it is against the truth, with the MACE4D
+  noise estimate and 10, 25, 50.  Clips of 12 frames, overlap 2, frames padded to a multiple of 8.
+- The Gautschi mbirtorch env has no torchvision or einops.  `setup_vrt.sh` (login node) clones VRT, downloads the
+  102 MB weights, and makes `~/venvs/vrt` (system site packages, torch pinned) with torchvision (cu130 index) and
+  einops.  Checked on the Mac with a stand-in model only.  Waiting for Ziyun's OK to download and submit.
+
 ### 2026-12-03 (Learned priors in MACE4D: Charlie's frame argument; VRT read; nothing run)
 - Charlie: with a good enough prior, more frames cannot make the recon worse, because 2N frames
   contain N frames as the special case of each frame replicated (same data fit).  Coarse binning is
