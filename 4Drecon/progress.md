@@ -45,6 +45,35 @@
 
 ## Log
 
+### 2026-12-02 (Lilly SOW 2026-2027 draft v2 read against the progress; nothing run)
+- Ziyun asked what to do now, given `Lilly/2026-2027-Lilly-SOW-draft-v2.pdf` (period 10/1/2026 to 9/30/2027).  Five
+  tasks: (1) sensor orthogonalization, "based on generative AI methods for sampling from the posterior"; (2)
+  physics-informed AI priors (CNN, transformer) in 4D on MBIRTorch; (3) 4D MAR, including a 3D static reference scan
+  and an AI model that infers the 4D structure from it; (4) MBIRTorch port; (5) technology transfer (4D algorithms in
+  the MBIRTorch object-oriented framework).
+- Mapping given in the chat: task 1 has the linear SOR (theory, motion and stride tests, sparse-view demo, draft pull
+  request 32) but nothing generative; task 2 has nothing in 4D (the 3D MAR fusion has DRUNet agents); task 3 has 4D
+  BHC (limited effect on Tella_15cP) and no simulation with ground truth, and no use of a static reference (the still
+  first turn of Tella_15cP, views 0 to ~245, could be one); tasks 4 and 5 wait on pull request 32 and on Greg's
+  review of MACE4D stages 6 to 8.
+- Suggested order: ask for the blocked decisions at the 12-03 meeting; finish SOR as the first paper (MACE4D on
+  exp 1 and 2, narrow frames on SimRack-1 with truth, a geometry-error test, the rule for choosing harmonics);
+  4D MAR simulation and the static reference in parallel; then the generative part of task 1 and task 2 on MBIRTorch.
+- Draft wording noticed: "1.8 rotations per second ... 1.8 Hz" does not match the measured phantom (80 views/s,
+  144 views per turn, so one turn per 1.8 s, 0.56 Hz); "two high-impact problems" is followed by three bullets;
+  SOR is a reconstruction method, not an "acquisition strategy".
+
+### 2026-12-02 (SOR: how to choose p for evenly spaced frame angles, derived in the chat; nothing run)
+- theta_t = theta_0 + t Delta, r = Delta / 2 pi = a / K in lowest terms (K distinct angles, repeat every a turns).
+  Harmonic m appears in the frames at the folded frequency ||m r||, and it lands on bin j / K exactly when
+  m a = +-j (mod K).  All harmonics on one bin are one sinusoid over the frames; p >= floor(K / 2) removes every bin.
+- Removing bin j gains about T |A_j|^2 (a line) and costs about 2 S_obj(j / K) of the object motion (a continuous
+  spectrum), or a share that grows with T if the motion is periodic at that bin.
+- a = 1 (whole frames per turn): p = floor(K / 2), and the slowest notch is the rotation frequency.  a > 1: the slowest
+  bin, f_rot / a, holds harmonic m*(1) with m a = +-1 (mod K) (stride 27: 5, then 6 on bin 2), so choose bins, not
+  1 to p.  Prefer whole frames per turn; keep T >> K; |A_j| can be estimated from the static-region energy in the
+  Gram matrices.  `sor_order` is one number, so a set of harmonics needs Charlie's view.
+
 ### 2026-12-02 (SOR at stride 27 without harmonics 5 and 6)
 - score_harmonic_sets.py (Gautschi login node, 25 s; results/harmonic_sets.json, figures/ghost_<dataset>.png): SOR
   with harmonics 1-3, 1-4, 1-8, and 1-4 + 7, 8 ("skip56").  Folded frequencies at stride 27 (cycles per frame):
