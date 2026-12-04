@@ -50,6 +50,10 @@
   19867555 (preemptible, done), 19867556-7 (moved to normal after burst waited on MaxJobsPerAccount), score
   19867558.  Phantom GIF `results_mace_phantom/compare/phantom_yz.gif` (make_yz_gif.py; 59.5 MB, desktop only).
   All these runs have no SOR (dejitter=False).  Ziyun: the network prior does not remove the jitter either.
+- SimRack-1 scores (all voxels / z < 240 / held-out z >= 260): qGGMRF 0.2052 / 0.2072 / 0.1655; pretrained
+  FastDVDnet 0.4177 (+104%) / 0.4203 / 0.3798; SimRack-tuned 0.0881 (-57%) / 0.0858 / 0.1083 (-35%); per-frame
+  MBIR 0.4443, FDK 1.1640.  Tuned per-frame NRMSE is flat (MBIR and pretrained oscillate every half turn).
+  README section and `results_mace_simrack/` (compare/simrack_yz.gif, 40.9 MB, desktop only).
 - Ziyun asked for many simulations with varied structures to fine-tune FastDVDnet, because the SimRack-tuned model
   draws gear shapes on the phantom.  New scripts in `vrt_prior_test/scripts/`: `scene_phantoms.py` (random scenes:
   ellipsoids, boxes, plates, cylinders, rods, tubes, capsules, prisms, tori; holes, inserts, pores; drift,
