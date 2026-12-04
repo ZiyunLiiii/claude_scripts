@@ -45,6 +45,23 @@
 
 ## Log
 
+### 2026-12-03 (FastDVDnet fine-tuned on SimRack-1, in MACE4D on the phantom: done)
+- Ziyun asked to fine-tune on SimRack and run MACE4D on the phantom with the tuned and the original model.  Scripts
+  `train_fastdvdnet.py`, `run_mace4d_prior.py`, `compare_phantom.py` (+ prior_*.sbatch) in
+  `Slides/2026/1203/Claude outputs/vrt_prior_test/`; README section "FastDVDnet fine-tuned on SimRack-1"; copies in
+  `results_mace_phantom/`.  Gautschi output `~/Desktop/data/output/2026/1203/vrt_prior_test/`.
+- Training: SimRack-1 60 degree FDK and per-frame MBIR -> truth, 5 frame 96 x 96 windows in all three orientations,
+  noise map sqrt(3) x FDK sigma / 0.023 x U(1/2, 2), z < 240 train, z >= 260 validation.  Best at step 4000 (then
+  overfits).  Held-out XY-t videos: MBIR 0.307 -> pretrained 0.312, tuned 0.116 (-62%); FDK 1.305 -> 0.092.
+- Phantom binned by 2 = SimRack-1 model exactly; FDK sigma 0.00631 (sim 0.00502); FastDVDnet level 121/255 (out of
+  the pretrained range).  MACE4D, 60 degree frames, no filter, 2 H100 each: qGGMRF 31.4 min, pretrained FastDVDnet
+  49.5 min, tuned 49.2 min.  Jobs: prep 19812500, train 19812501, smoke 19812502, MACE 19812764-6.
+- Visual (no truth): pretrained FastDVDnet keeps FDK streaks and jitter; qGGMRF blurred with edge zigzag; tuned is
+  sharp (gear teeth, round disk) with a small zigzag left.  The tuned model may draw SimRack-1 shapes; untested on
+  other objects.
+- Denoiser task time per iteration: qGGMRF 23 s, FastDVDnet 225 s (FastDVDnet matched the test; the earlier qGGMRF
+  estimate of 4.5 min came from a cold first iteration).
+
 ### 2026-12-03 (FastDVDnet as a MACE4D prior: same test as VRT)
 - Ziyun asked to try FastDVDnet (github.com/m-tassano/fastdvdnet, MIT, commit c8fdf61, weights model.pth in the repo)
   as a faster option.  The test script is now `scripts/video_denoise_test.py --model vrt|fastdvdnet` with
