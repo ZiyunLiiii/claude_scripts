@@ -45,6 +45,29 @@
 
 ## Log
 
+### 2026-12-04 (FastDVDnet prior: SimRack-1 runs, phantom GIF, training on random scenes: submitted)
+- SimRack-1 60 degree MACE4D with qGGMRF / pretrained / SimRack-tuned FastDVDnet, scored against truth:
+  19867555 (preemptible, done), 19867556-7 (moved to normal after burst waited on MaxJobsPerAccount), score
+  19867558.  Phantom GIF `results_mace_phantom/compare/phantom_yz.gif` (make_yz_gif.py; 59.5 MB, desktop only).
+  All these runs have no SOR (dejitter=False).  Ziyun: the network prior does not remove the jitter either.
+- Ziyun asked for many simulations with varied structures to fine-tune FastDVDnet, because the SimRack-tuned model
+  draws gear shapes on the phantom.  New scripts in `vrt_prior_test/scripts/`: `scene_phantoms.py` (random scenes:
+  ellipsoids, boxes, plates, cylinders, rods, tubes, capsules, prisms, tori; holes, inserts, pores; drift,
+  oscillation, turning; no gears or toothed bars, so SimRack-1 and the phantom are held out), `make_scene.py`
+  (SimRack-1 scanner via dl4dct 3f4e660, first 600 views = 49 frames of 60 degrees, I0 x U(1/2, 2), FDK, per-frame
+  MBIR, truth), `train_fastdvdnet_scenes.py` (scenes 0-13 train, 14-15 validate, SimRack-1 XY-t test).
+- Smoke 19869875_100 passed (72 views, 2 min 22 s; MBIR about 20 s per frame).  Submitted: scenes 19869990_[0-15]
+  (preemptible, 1 GPU each), training 19869991, MACE4D with the new weights on SimRack-1 19869992 and the phantom
+  19869993 (normal, 2 GPUs).
+
+### 2026-12-04 (MBIR with and without transmission_root weights, NSI phantom: submitted)
+- Ziyun asked for a small test: MBIR of the downsampled NSI phantom (detector ds 4, every 4th view, auto crop,
+  sharpness 1, positivity, seed 0) with transmission_root weights and with weights=None, on the latest mbirtorch
+  (git archive of origin/prerelease e98075b, 0.2.0).  sigma_y is auto-set from the weighted sinogram, so it differs
+  between the arms (recorded).  Job 19868457 (ai, burst, 1 H100, 20 min; the preemptible submission 19867647 was cancelled while pending).  Code
+  `~/PycharmProjects/scripts/2026/1204/mbir_weight_test/`, output `~/Desktop/data/output/2026/1204/mbir_weight_test/`
+  (run/ holds the two volumes, run_record.json, compare.png).
+
 ### 2026-12-03 (FastDVDnet fine-tuned on SimRack-1, in MACE4D on the phantom: done)
 - Ziyun asked to fine-tune on SimRack and run MACE4D on the phantom with the tuned and the original model.  Scripts
   `train_fastdvdnet.py`, `run_mace4d_prior.py`, `compare_phantom.py` (+ prior_*.sbatch) in
