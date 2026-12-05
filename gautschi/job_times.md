@@ -76,6 +76,9 @@ All jobs on ai use H100 GPUs.  "Frames" are frames of 48 views (120 degrees), as
 | Gram matrices, metrics, analysis | reads saved volumes, CPU work | 1 GPU or the login node | 0.3 to 4 min | 17127338, 17148672, 17065187 | 10 min |
 | dl4dct version-0 training | one run | 1 GPU | 3 to 5 min | 16887641-4 | 10 min |
 | mbirtorch test suite | full suite | 1 or 4 GPUs | 39 to 41 min | 16468227, 16474261 | 60 min |
+| Random scene for FastDVDnet training (make_scene.py), preemptible | SimRack-1 scanner, 600 views, 49 frames of 60 deg: simulation, FDK, per-frame MBIR | 1 GPU | 15 to 16 min (MBIR 10 to 14 min) | 19869990 | 35 min (each attempt; resumes after preemption) |
+| FastDVDnet fine-tuning on 14 scenes (train_fastdvdnet_scenes.py), preemptible | 20000 steps, batch 64, plus the SimRack-1 test | 1 GPU | about 29 min | 19869991 | 55 min (resumes from a checkpoint) |
+| MACE4D with a FastDVDnet prior | SimRack-1 grid, 199 frames of 60 deg, 10 iterations | 2 GPUs | 49 min (qGGMRF prior: 31.5 min) | 19905565-6, 19867556-7 | 1 h 25 |
 
 ## Scaling rules
 
