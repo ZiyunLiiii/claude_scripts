@@ -45,6 +45,21 @@
 
 ## Log
 
+### 2026-12-05 (FastDVDnet tuned on random scenes, in MACE4D: done)
+- 16 random scenes (19869990, preemptible, 10 preemptions) and the training (19869991, best at step 19000) done.
+  make_scene.py and train_fastdvdnet_scenes.py now resume after a preemption (skip finished scenes, per-frame MBIR
+  files, training checkpoint each 1000 steps).  MACE4D runs moved from normal (group cap held by hdor, AssocGrpGRES)
+  to preemptible: SimRack-1 19905565, phantom 19905566 (preempted 3 times), score 19905567.
+- Denoiser alone on 16 SimRack-1 XY-t videos: scene-tuned FDK 1.161 -> 0.248 (-79%), MBIR 0.678 -> 0.196 (-71%);
+  never saw SimRack-1.
+- MACE4D on SimRack-1, all voxels: qGGMRF 0.2052, SimRack-tuned 0.0881 (-57%), scene-tuned 0.2207 (+8%; held-out
+  z >= 260 0.2104, +27%).  Error split (error_split.py): material part 0.1569 -> 0.1135 (-28%), empty part
+  0.1322 -> 0.1893 (+43%).  The scene-tuned prior sharpens the objects but adds haze and smearing in empty space.
+- Phantom (visual): the scene-tuned run keeps the gear hubs as rings, as the FDK shows them; the SimRack-tuned run
+  draws the right hub as a flat block.  More smearing around objects with the scene-tuned run.
+- README section "FastDVDnet fine-tuned on random scenes"; GIFs `results_mace_simrack/compare/simrack_yz_scenes.gif`
+  (35.7 MB) and `results_mace_phantom/compare/phantom_yz_scenes.gif` (54 MB), desktop only.
+
 ### 2026-12-04 (FastDVDnet prior: SimRack-1 runs, phantom GIF, training on random scenes: submitted)
 - SimRack-1 60 degree MACE4D with qGGMRF / pretrained / SimRack-tuned FastDVDnet, scored against truth:
   19867555 (preemptible, done), 19867556-7 (moved to normal after burst waited on MaxJobsPerAccount), score
